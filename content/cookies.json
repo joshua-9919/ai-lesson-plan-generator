@@ -1,0 +1,19 @@
+{
+  "title": "Cookies and Browser Storage",
+  "description": "Learn what browser storage is used for and how to clear it.",
+  "h1": "Cookies and Browser Storage",
+  "heroText": "AI Lesson Plan Generator uses no advertising or tracking cookies.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "necessary-storage",
+      "title": "What the Site Stores",
+      "body": "The site uses only cookies and browser storage needed for the service to work, such as keeping a draft in the browser. There are no optional cookies to consent to."
+    },
+    {
+      "id": "clear-storage",
+      "title": "Clear Site Data",
+      "body": "Use your browser’s site settings to remove this site’s cookies and stored drafts. Save any work you want to keep before clearing them."
+    }
+  ]
+}

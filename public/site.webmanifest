@@ -1,0 +1,16 @@
+{
+  "name": "AI Lesson Plan Generator",
+  "short_name": "AI Lesson Plan Generator",
+  "description": "Create an editable Grades 3–5 math teaching pack with a timed lesson, practice, answer key, exit ticket, and homework.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#84deef",
+  "theme_color": "#84deef",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

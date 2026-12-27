@@ -1,0 +1,19 @@
+{
+  "title": "Terms of Use",
+  "description": "Read the terms for preparing, editing, and printing math teaching materials.",
+  "h1": "Terms of Use",
+  "heroText": "AI Lesson Plan Generator is an independent site run by its owner and is not affiliated with the brands it names.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Using the Tool",
+      "body": "Use the tool for lawful lesson preparation and provide only material you have permission to use. Do not submit student records or disrupt the service. Access may be suspended for misuse."
+    },
+    {
+      "id": "review-and-liability",
+      "title": "Before Classroom Use",
+      "body": "Materials are provided as is, without guarantees of accuracy or suitability; review them before using them with students. To the extent permitted by law, the owner is not liable for losses arising from use of the materials."
+    }
+  ]
+}

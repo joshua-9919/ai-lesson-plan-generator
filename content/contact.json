@@ -1,0 +1,33 @@
+{
+  "title": "Contact",
+  "description": "Report a problem with a teaching pack, suggest an improvement, or ask a privacy question.",
+  "h1": "Contact",
+  "heroText": "Use the form to write to the owner of AI Lesson Plan Generator. Please leave out student names and records.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-include",
+      "title": "What to Include",
+      "body": "Include a reply address if you want to hear back. Response times vary.",
+      "items": [
+        {
+          "title": "Wrong answer or printing problem",
+          "body": "For an incorrect answer, send the problem and the answer you expected. For a print issue, say which copy you tried to print and what was missing or cut off."
+        },
+        {
+          "title": "Feature suggestion",
+          "body": "Tell us what you were preparing and where you had to finish the work elsewhere."
+        },
+        {
+          "title": "Privacy request",
+          "body": "Describe what you want to access or delete without pasting the information itself. See the [privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "support-scope",
+      "title": "What We Can’t Do",
+      "body": "We cannot review student records or approve a lesson for your school."
+    }
+  ]
+}

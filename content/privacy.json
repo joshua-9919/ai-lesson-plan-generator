@@ -1,0 +1,57 @@
+{
+  "title": "Privacy",
+  "description": "See which teaching settings are sent for generation, where drafts are saved, and how to make a privacy request.",
+  "h1": "Privacy",
+  "heroText": "AI Lesson Plan Generator is an independent site run by its owner. Do not enter student names, IDs, records, or other identifying details.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "generation",
+      "title": "Teaching Settings",
+      "body": "Every generation sends your teaching settings to the site’s server. Live generation is unavailable, so the preview does not send requests to an AI provider.",
+      "items": [
+        {
+          "title": "When generation is available",
+          "body": "A cloud AI provider will receive only the lesson settings needed to write teaching notes, not your saved draft. The site does not log lesson text."
+        },
+        {
+          "title": "Free use",
+          "body": "Each visitor gets 3 generations a day without signing in. The server uses request information to enforce the daily limit and protect the service from excessive requests."
+        }
+      ]
+    },
+    {
+      "id": "drafts",
+      "title": "Drafts and Downloads",
+      "body": "Edits and arithmetic checks run in your browser. Drafts are saved in that browser; clearing site data removes them, and they do not follow you to another device. PDFs you download remain wherever you saved them."
+    },
+    {
+      "id": "analytics",
+      "title": "Usage Statistics",
+      "body": "The site counts successful generations, exports, and draft reuse in aggregate without recording the original lesson text."
+    },
+    {
+      "id": "requests",
+      "title": "Privacy Requests",
+      "body": "Use the [contact form](/contact/) to ask about access or deletion without including student information."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Privacy",
+        "url": "https://site.example/privacy/",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Lesson Plan Generator"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Lesson Plan Generator"
+        }
+      }
+    ]
+  }
+}

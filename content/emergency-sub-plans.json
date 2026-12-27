@@ -1,0 +1,85 @@
+{
+  "title": "Emergency Sub Plans for Elementary Math",
+  "description": "Print a 45-minute fourth-grade multiplication review with a one-page substitute guide, independent work, and a no-device backup activity.",
+  "h1": "Emergency Sub Plans",
+  "heroText": "Need to leave math for a substitute teacher? Edit this prepared fourth-grade multiplication review for a 45-minute class with no devices. Live generation is unavailable.",
+  "ctas": [
+    {
+      "label": "Use This Sub Plan",
+      "href": "/emergency-sub-plans/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "substitute-instructions",
+      "title": "One-Page Substitute Guide",
+      "body": "Set out pencils, paper, and the student tasks. This is review; ask students to show equal groups or use a fact they know rather than introducing a new method.",
+      "steps": [
+        {
+          "title": "0–5 min · Settle in",
+          "body": "Ask the class to sketch three rows of four and write the matching multiplication sentence."
+        },
+        {
+          "title": "5–15 min · Review",
+          "body": "Model 6 × 7 as 5 × 7 plus one more group of seven. If students add the factors instead, ask them to point to the groups and count the objects in each."
+        },
+        {
+          "title": "15–40 min · Work quietly",
+          "body": "Hand out the student tasks. Teacher key: P1 42; P2 56; P3 54; P4 48 pencils. Backup examples: 4 × 6 and 3 × 8."
+        },
+        {
+          "title": "40–45 min · Check and collect",
+          "body": "Collect the exit ticket before dismissal. Teacher key: E1 48, for example 8 × 5 + 8 × 1."
+        }
+      ]
+    },
+    {
+      "id": "printable-activities",
+      "title": "Student Tasks",
+      "body": "Solve each problem on paper. Draw equal groups or show how you used a fact you already know.",
+      "items": [
+        {
+          "title": "Independent practice",
+          "body": "P1: 7 × 6. P2: 8 × 7. P3: 9 × 6. P4: Six boxes hold eight pencils each. How many pencils are there altogether?"
+        },
+        {
+          "title": "Early-finisher backup",
+          "body": "Draw two different rectangles with 24 squares each. Write one multiplication sentence for each rectangle and label its rows and columns."
+        },
+        {
+          "title": "Exit ticket",
+          "body": "E1: Solve 8 × 6 and show one way to break it apart."
+        }
+      ]
+    },
+    {
+      "id": "before-generating",
+      "title": "Before Using Live Generation",
+      "body": "Every generation sends your teaching settings to the site’s server. When available, each visitor gets 3 generations a day without signing in. Read the [privacy policy](/privacy/) before entering teaching settings."
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Prepare Your Sub Plan",
+      "body": "[Return to the sub plan](/emergency-sub-plans/#tool)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Emergency Sub Plans",
+        "url": "https://site.example/emergency-sub-plans/",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Lesson Plan Generator"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Lesson Plan Generator"
+        }
+      }
+    ]
+  }
+}
