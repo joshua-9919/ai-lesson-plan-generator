@@ -130,11 +130,11 @@
   {
     "path": "/terms/",
     "contentKey": "terms",
-    "title": "Terms of Use",
+    "title": "Terms of Service",
     "description": "Read the terms for preparing, editing, and printing math teaching materials.",
     "index": false,
     "canonical": "/terms/",
-    "navLabel": "Terms of Use",
+    "navLabel": "Terms of Service",
     "routeArchetype": "legal",
     "indexPolicy": "noindex",
     "publicExposure": true,
@@ -157,11 +157,11 @@
   {
     "path": "/cookies/",
     "contentKey": "cookies",
-    "title": "Cookies and Browser Storage",
+    "title": "Cookie Policy",
     "description": "Learn what browser storage is used for and how to clear it.",
     "index": false,
     "canonical": "/cookies/",
-    "navLabel": "Cookies and Browser Storage",
+    "navLabel": "Cookie Policy",
     "routeArchetype": "legal",
     "indexPolicy": "noindex",
     "publicExposure": true,
@@ -693,11 +693,11 @@
         "href": "/contact/"
       },
       {
-        "label": "Terms of Use",
+        "label": "Terms of Service",
         "href": "/terms/"
       },
       {
-        "label": "Cookies and Browser Storage",
+        "label": "Cookie Policy",
         "href": "/cookies/"
       }
     ]

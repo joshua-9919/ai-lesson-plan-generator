@@ -18,71 +18,37 @@
   "sections": [
     {
       "id": "tool",
-      "title": "Plan Your Math Lesson",
-      "body": "Start with a grade, math topic, lesson length, class level, and materials. Choose an everyday lesson or plan for a substitute teacher."
+      "title": "Choose the lesson your class needs",
+      "body": "Use Lesson Plan to introduce a skill, or Emergency Sub Plan for independent review. Choose a grade, topic and number of minutes. Open More options for difficulty and materials."
     },
     {
       "id": "sample",
-      "title": "A Fifth-Grade Fraction Lesson",
-      "body": "This prepared sample uses pencil and paper to teach addition with unlike denominators in 45 minutes. It is not a live AI result.",
-      "steps": [
-        {
-          "title": "0–5 min · Warm-up",
-          "body": "Have students draw two same-size bars and shade one half of the first and one third of the second."
-        },
-        {
-          "title": "5–15 min · Model",
-          "body": "Split both bars into sixths: 1/2 + 1/3 = 3/6 + 2/6 = 5/6. See [OpenStax’s explanation of common denominators](https://www.openstax.org/books/prealgebra-2e/pages/4-5-add-and-subtract-fractions-with-different-denominators)."
-        },
-        {
-          "title": "15–25 min · Guided work",
-          "body": "Ask why fifths would not work here. Use the drawings to discuss the common mistake of adding denominators."
-        },
-        {
-          "title": "25–40 min · Independent practice",
-          "body": "On the student worksheet, solve P1: 1/2 + 1/4 and P2: 1/3 + 1/6. Show equivalent fractions."
-        },
-        {
-          "title": "40–45 min · Exit ticket",
-          "body": "E1: Add 1/4 + 1/6. For homework, H1: Add 1/2 + 1/8 and draw a model."
-        },
-        {
-          "title": "Teacher key",
-          "body": "P1: 3/4. P2: 1/2. E1: 5/12. H1: 5/8."
-        }
-      ]
+      "title": "A fraction lesson on paper",
+      "body": "In this prepared example, students draw two bars of the same length. They shade half of one and a third of the other. Ask them to split both bars into sixths without changing the shaded lengths. The drawings explain why 3/6 and 2/6 make 5/6."
     },
     {
       "id": "workflow-and-limits",
-      "title": "From Draft to Print",
-      "body": "A teaching pack puts the timed math lesson plan, teacher prompts, classwork, answer key, and take-home work in one place. Read the teaching notes as a teacher: exact arithmetic does not tell you how much support your class will need.",
+      "title": "From draft to handout",
+      "body": "Open either template in the editor. Read the prompts aloud and check that the pacing leaves time for independent practice. Change a problem to fit the class, then compare its number on the student page and teacher key.",
       "steps": [
         {
-          "title": "Before you generate",
-          "body": "Every generation sends your teaching settings to the site’s server. Do not enter student names or other identifying information. See [what gets sent and what gets saved](/privacy/)."
+          "title": "Check the arithmetic",
+          "body": "Try replacing 1/2 + 1/3 with 1/4 + 1/3. The browser recalculates the sum as 7/12. Fix any expression it cannot verify before exporting."
         },
         {
-          "title": "Know what counts",
-          "body": "When live generation is available, each visitor gets 3 generations a day without signing in. Only successful requests count; samples are free to use, and the limit message shows when free use resets."
+          "title": "Review the teaching notes",
+          "body": "A correct sum cannot tell you whether students need another model. Adjust the explanation and review the exit ticket and homework before printing."
         },
         {
-          "title": "Revise a section",
-          "body": "Edit the draft without starting over. AI rewrites and difficulty changes are also unavailable now. If a request fails, keep working from your saved draft and retry when the service is available."
-        },
-        {
-          "title": "Check a changed problem",
-          "body": "Arithmetic is recalculated in your browser when a problem changes. If a problem cannot be checked, fix the flagged item before exporting the answers. Review any teaching note that refers to the old problem."
-        },
-        {
-          "title": "Print for the right reader",
-          "body": "Print or download separate US Letter PDFs: the teacher copy includes numbered answers, and the student copy has none. Leaving class instructions for someone else? See the [emergency sub plan](/emergency-sub-plans/)."
+          "title": "Separate the copies",
+          "body": "Keep the teacher PDF for yourself. Print one student copy on US Letter paper to check the writing space before copying a class set."
         }
       ]
     },
     {
       "id": "back-to-tool",
-      "title": "Start With Your Next Lesson",
-      "body": "[Open the teaching pack tool](/#tool)."
+      "title": "Plan your next math period",
+      "body": "Start with the skill you want students to show on the exit ticket."
     }
   ],
   "schema": {
@@ -95,5 +61,15 @@
         "applicationCategory": "EducationalApplication"
       }
     ]
-  }
+  },
+  "faq": [
+    {
+      "question": "Can I work without signing in?",
+      "answer": "Yes. Open a prepared pack, edit it and print or download both versions for free. Live generation requires a server connection to DeepSeek. When enabled, only successful runs count toward the daily limit of three."
+    },
+    {
+      "question": "Where does my work go?",
+      "answer": "Drafts stay in this browser. Clearing site data can erase them. Save both PDFs before switching devices. Never enter student names or records."
+    }
+  ]
 }

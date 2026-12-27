@@ -52,7 +52,8 @@ export async function renderPdf(p:Pack,teacher:boolean){
  }else{
   sections.forEach(({prefix,count},i)=>{
    sheet(w.parts[i]);text(w.goals[s.topic],true);text(instructions(p));
-   const space=Math.floor((y-60)/count);
+   const bottom=(!i&&s.mode==='sub')?100:60;
+   const space=Math.floor((y-bottom)/count);
    for(const q of p.questions.filter(q=>q.id.startsWith(prefix))){
     const start=y;text(`${q.id}      ${q.expression}`,true,0,17);
     if(s.topic==='line'){

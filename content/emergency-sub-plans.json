@@ -13,55 +13,55 @@
   "sections": [
     {
       "id": "substitute-instructions",
-      "title": "One-Page Substitute Guide",
-      "body": "Set out pencils, paper, and the student tasks. This is review; ask students to show equal groups or use a fact they know rather than introducing a new method.",
+      "title": "A 45-minute multiplication handoff",
+      "body": "Use Try an Example for the Grade 4 pencil-and-paper lesson. Open the teacher PDF first. The substitute can follow the cover sheet without signing in or projecting anything.",
       "steps": [
         {
-          "title": "0–5 min · Settle in",
-          "body": "Ask the class to sketch three rows of four and write the matching multiplication sentence."
+          "title": "Set out the copies",
+          "body": "Leave the cover sheet and key on the teacher’s desk. Put a student copy and a pencil at each seat."
         },
         {
-          "title": "5–15 min · Review",
-          "body": "Model 6 × 7 as 5 × 7 plus one more group of seven. If students add the factors instead, ask them to point to the groups and count the objects in each."
+          "title": "Model one array",
+          "body": "Draw six rows of seven dots. Ask which part of the drawing shows six and which part shows seven. Count five rows first, then add one row."
         },
         {
-          "title": "15–40 min · Work quietly",
-          "body": "Hand out the student tasks. Teacher key: P1 42; P2 56; P3 54; P4 48 pencils. Backup examples: 4 × 6 and 3 × 8."
+          "title": "Let students work alone",
+          "body": "Have students sketch groups beside each product. If someone adds the two factors, ask them to circle one complete group and count the groups again."
         },
         {
-          "title": "40–45 min · Check and collect",
-          "body": "Collect the exit ticket before dismissal. Teacher key: E1 48, for example 8 × 5 + 8 × 1."
+          "title": "Collect the exit tickets",
+          "body": "Keep the last check separate from homework. Use the feedback space on the cover sheet to flag questions that needed another example, without listing names."
         }
       ]
     },
     {
       "id": "printable-activities",
-      "title": "Student Tasks",
-      "body": "Solve each problem on paper. Draw equal groups or show how you used a fact you already know.",
+      "title": "What to copy",
+      "body": "The two US Letter files use matching question numbers. Print only the student version for the class. Keep the worked material in the teacher file.",
       "items": [
         {
-          "title": "Independent practice",
-          "body": "P1: 7 × 6. P2: 8 × 7. P3: 9 × 6. P4: Six boxes hold eight pencils each. How many pencils are there altogether?"
+          "title": "Practice",
+          "body": "Students can use the space beside each problem to draw an array or show a calculation."
         },
         {
-          "title": "Early-finisher backup",
-          "body": "Draw two different rectangles with 24 squares each. Write one multiplication sentence for each rectangle and label its rows and columns."
+          "title": "Early finishers",
+          "body": "Point to the extension on the teacher sheet. Ask for a drawing and a sentence explaining how it proves the answer."
         },
         {
-          "title": "Exit ticket",
-          "body": "E1: Solve 8 × 6 and show one way to break it apart."
+          "title": "Homework",
+          "body": "Check the last problems against the method students used in class before sending them home."
         }
       ]
     },
     {
       "id": "before-generating",
-      "title": "Before Using Live Generation",
-      "body": "Every generation sends your teaching settings to the site’s server. When available, each visitor gets 3 generations a day without signing in. Read the [privacy policy](/privacy/) before entering teaching settings."
+      "title": "Review the handoff",
+      "body": "Check the materials, lesson minutes and order of the questions. If you edit a multiplication problem, compare its new product with your drawing. An invalid edit blocks export until you correct it or restore a checked version. Leave out student names and records."
     },
     {
       "id": "back-to-tool",
-      "title": "Prepare Your Sub Plan",
-      "body": "[Return to the sub plan](/emergency-sub-plans/#tool)."
+      "title": "Prepare your copies",
+      "body": "Open the example to edit the timing, check the key and save both PDFs before you leave."
     }
   ],
   "schema": {

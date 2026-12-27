@@ -8,7 +8,7 @@
     {
       "id": "generation",
       "title": "Teaching Settings",
-      "body": "Every generation sends your teaching settings to the site’s server. Live generation is unavailable, so the preview does not send requests to an AI provider.",
+      "body": "Generate Free Teaching Pack checks whether generation is connected. This preview sends no lesson settings or draft text with that check and makes no request to an AI provider.",
       "items": [
         {
           "title": "When generation is available",
@@ -16,7 +16,7 @@
         },
         {
           "title": "Free use",
-          "body": "Each visitor gets 3 generations a day without signing in. The server uses request information to enforce the daily limit and protect the service from excessive requests."
+          "body": "The free plan allows 3 successful generations per day, resetting at midnight UTC. A failed check uses none. To limit repeated attempts, the server sets a short-lived visitor cookie and counts requests using temporary hashes of the cookie value and network address."
         }
       ]
     },
@@ -28,12 +28,12 @@
     {
       "id": "analytics",
       "title": "Usage Statistics",
-      "body": "The site counts successful generations, exports, and draft reuse in aggregate without recording the original lesson text."
+      "body": "Usage counts do not include lesson text. Loading an example and preparing its PDFs do not count as a successful generation or a confirmed download."
     },
     {
       "id": "requests",
       "title": "Privacy Requests",
-      "body": "Use the [contact form](/contact/) to ask about access or deletion without including student information."
+      "body": "Use the [contact form](/contact/) to ask about access or deletion without including student information. The site stores your message and reply address so the operator can respond."
     },
     {
       "id": "your-files",

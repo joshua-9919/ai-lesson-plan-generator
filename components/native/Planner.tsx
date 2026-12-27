@@ -68,6 +68,6 @@ export function Planner({emergency=false}:{emergency?:boolean}){
   {error&&error!=='minutes'&&<p role="alert">{t.errors[error]}</p>}
   {!storage&&<p role="alert">{t.errors.storage}</p>}
  </>} />
- {pack&&<div id="pack-result" data-state="result" data-shipsite-sample={pack.sample?'':undefined}>{pack.sample&&<strong>{t.sample}</strong>}<Editor pack={pack} change={change} busy={busy} sample={pack.sample} undo={draft.previous} restore={draft.last}/></div>}
+ {pack&&<div id="pack-result" data-state="result" data-shipsite-sample={pack.sample?'':undefined}><Editor pack={pack} change={change} busy={busy} sample={pack.sample} undo={draft.previous} restore={draft.last}/></div>}
  </div>
 }

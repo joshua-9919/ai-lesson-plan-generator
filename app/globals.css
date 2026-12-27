@@ -1,6 +1,6 @@
-@import "@fontsource/baloo-2/latin-700.css";
-@import "@fontsource/public-sans/latin-400.css";
-@import "@fontsource/public-sans/latin-700.css";
+@import "@fontsource/figtree/latin-800.css";
+@import "@fontsource/commissioner/latin-400.css";
+@import "@fontsource/commissioner/latin-700.css";
 @import "tailwindcss";
 @import "./frame-theme.css";
 
@@ -46,21 +46,21 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
-:root{--background:#ffda55;--surface:white;--surface-alt:#d9f4e9;--accent:#00604f;--on-accent:white;--text:#102f2b;--line:#52726a;--radius:10px;--display:'Baloo 2',sans-serif}
-body,.ss-header{background:var(--background);color:var(--text);font-family:'Public Sans',sans-serif}
+:root{--background:#84deef;--surface:white;--surface-alt:#e1f7fb;--accent:#004a63;--on-accent:white;--text:#082e40;--line:#507680;--radius:10px;--display:Figtree,sans-serif}
+body,.ss-header{background:var(--background);color:var(--text);font-family:Commissioner,sans-serif}
 h1,h2,h3,.wordmark,.ss-primary{font-family:var(--display);letter-spacing:-.025em;font-weight:700}
 .ss-tool{background:white;border:none;border-radius:24px}
 select,input:not([type=radio],[type=checkbox]),textarea{appearance:none;border:2px solid var(--line);background:white;border-radius:10px;color:var(--text);padding:.7em;font:inherit;min-width:0;max-width:100%}
-select{background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='16'%3E%3Cpath d='M3 4L10 11L17 4' stroke='%23102F2B' fill='none' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .6em center;padding-right:2.2em;cursor:pointer}
+select{background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='16'%3E%3Cpath d='M3 4L10 11L17 4' stroke='%23082E40' fill='none' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .6em center;padding-right:2.2em;cursor:pointer}
 input,progress{accent-color:var(--accent)}
 a,summary,button{cursor:pointer;color:inherit;text-decoration:underline;text-underline-offset:.2em}
 button{min-height:44px;font:inherit;font-weight:700}
 a:hover,summary:hover,button:hover{color:var(--accent)}button:active{color:#00362d;transform:translateY(2px)}
 .ss-primary{background:var(--accent);color:white;border-radius:10px;text-decoration:none;padding:.6em 1.2em}
-.ss-primary:hover{background:#004a3b;color:white}.ss-primary:active{background:#102f2b}
+.ss-primary:hover{background:#003448;color:white}.ss-primary:active{background:#082e40}
 select:hover,input:hover,textarea:hover,label:has(:checked){background-color:var(--surface-alt)}
-:focus-visible{outline:3px solid #102f2b;outline-offset:3px}
-:is(button,select,textarea,input):disabled,.ss-primary[aria-disabled=true]{color:#102f2b;background:#bbdcd1;cursor:not-allowed}
+:focus-visible{outline:3px solid #082e40;outline-offset:3px}
+:is(button,select,textarea,input):disabled,.ss-primary[aria-disabled=true]{color:#082e40;background:#b5dce5;cursor:not-allowed}
 .mode{padding:.6em;border-radius:10px;font-weight:bold;cursor:pointer}
 .error,[role=alert]{color:#92202a}
 [data-state=result] [data-tool-output]{animation:land .18s ease-out}@keyframes land{from{opacity:0;transform:translateY(4px)}}@media(prefers-reduced-motion:reduce){[data-state=result] [data-tool-output]{animation:none}}
@@ -70,3 +70,23 @@ select:hover,input:hover,textarea:hover,label:has(:checked){background-color:var
 .ss-footer{background:var(--surface-alt)}.ss-footer strong,.ss-footer a:not(.wordmark){display:block;padding-block:.33em}
 @media(max-width:480px){.wordmark{font-size:17px}.wordmark img{width:30px;height:30px}}
 .specimen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem;margin:1.5rem 0;font-variant-numeric:tabular-nums}.specimen>div{padding:1.25rem;background:white;border-radius:1rem}.specimen p{margin:.6rem 0}.reading-links{display:flex;flex-wrap:wrap;gap:1rem;padding-block:1rem}.reading-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.2em}
+.ss-footer > .ss-container{grid-column:1 / -1;inline-size:min(1200px,100% - 2 * var(--ss-gutter));margin-inline:auto}
+.ss-primary,.wordmark{font-weight:800}
+.mode{display:inline-flex;align-items:center;gap:.55em}
+.mode input{appearance:none;width:1.24em;height:1.24em;flex:none;border-radius:50%;border:2px solid var(--accent);cursor:pointer}
+.mode input:checked{background:var(--accent);outline:3px solid white;outline-offset:-5px}
+.mode:hover,.mode:focus-within{outline:2px solid var(--accent)}
+button.quiet{border:none;color:var(--accent);background:transparent;text-decoration:underline;padding:.4rem}
+button.quiet:hover{background:var(--surface-alt)}button.quiet:disabled{color:#526c75;background:#e3f3f5}
+.ss-tool select{background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='16'%3E%3Cpath d='M3 4L10 11L17 4' stroke='%23082E40' fill='none' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .6em center;padding-right:2.2em}
+.ss-tool select:hover{background-color:var(--surface-alt)}
+.ss-tool small{display:block;font-size:15px;line-height:1.45;text-align:center;margin:auto}
+.ss-primary.start{width:100%}
+.workbook,.contact-help,.paper-note,#message{background:white;border-radius:24px;padding:clamp(1rem,3vw,2rem);display:grid;gap:1.25rem;min-width:0}
+#pack-result{margin-top:1.25rem;scroll-margin-top:1rem}
+.spread{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:1rem;min-width:0}
+.leaf{background:var(--surface-alt);padding:1rem;display:grid;gap:1rem;min-width:0;align-content:start;border-radius:14px}
+.leaf textarea{display:block;width:100%}.period,.question{display:grid;align-items:start;grid-template-columns:5rem 1fr;gap:.75rem}
+.period input{width:100%}.question{grid-template-columns:2rem minmax(0,1fr) minmax(4rem,24%);align-items:center;margin-top:.75rem;overflow-wrap:anywhere}
+.book-head,.actions,.variants{display:flex;align-items:center;flex-wrap:wrap;gap:1rem}.book-head{justify-content:space-between}
+.key-title{display:block;text-align:right}.clause h2,.contact-help h2{margin-bottom:.5rem}
