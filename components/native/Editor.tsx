@@ -24,7 +24,7 @@ function Delivery({pack,disabled,sample}:{pack:Pack; disabled:boolean;sample:boo
     if(sample)a.dataset.shipsiteSample="true";document.body.append(a);a.click();a.remove();setStatus(t.ready);setSaved(true);
     if(!sample)track('pdf_prepared',{kind:teacher?'teacher':'student'});
    }
-  }catch{tab?.close();setStatus(t.failed)}finally{setWorking('')}
+  }catch(error){tab?.close();setStatus(error instanceof Error&&error.message==='pdf-load'?t.loadFailed:t.failed)}finally{setWorking('')}
  }
  return <div className="delivery">
   <div className="actions">{[false,true].map(teacher=>{

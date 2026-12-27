@@ -12,7 +12,7 @@ export function instructions(p:Pack){
 export async function renderPdf(p:Pack,teacher:boolean){
  const {answers,valid}=verify(p);
  if(!valid)throw Error('validation');
- const {PDFDocument,StandardFonts,rgb}=await import('pdf-lib');
+ const {PDFDocument,StandardFonts,rgb}=await import('pdf-lib').catch(()=>{throw Error('pdf-load')});
  const doc=await PDFDocument.create();
  const regular=await doc.embedFont(StandardFonts.Helvetica),bold=await doc.embedFont(StandardFonts.HelveticaBold);
  const s=p.settings,who=teacher?w.teacher:w.student;

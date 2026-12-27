@@ -6,434 +6,243 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Free AI Lesson Plan Generator for Teachers",
-    "description": "Preview a free AI Lesson Plan Generator for Grades 3–5 math. Edit and print a sample teaching pack while live generation is unavailable.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Lesson Plan Generator",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "4401e0ad716bb4d44712fb13661b254d06e8399f1f6a91ffecd0c803dc120497",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:e182e48f7788567b38e6d20b43266744ab785a5fa4bd82a6bddcfe80bceedb79",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-27"
-  },
-  {
-    "path": "/emergency-sub-plans/",
-    "contentKey": "emergency-sub-plans",
-    "title": "Emergency Sub Plans for Elementary Math",
-    "description": "Print a 45-minute fourth-grade multiplication review with a one-page substitute guide, independent work, and a no-device backup activity.",
-    "index": false,
-    "canonical": "/emergency-sub-plans/",
-    "navLabel": "Emergency Sub Plans",
-    "role": "tool_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/emergency-sub-plans/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1c51ed2aed0ac90bbf72ae828146c4e00c4eeb0074ed6c4ecf6c5440e3ad3c11",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:6e652153d82024bf5664d9e9a969cd44d658a27ab40231e0a21474cb7f67af0c",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-27"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy",
-    "description": "See which teaching settings are sent for generation, where drafts are saved, and how to make a privacy request.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "0ed1e235bb2c2ce19ff90a905f18bd5daf22bac31ebdbdc81876c1dedd0c7b2b",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:a687298ed98d8d1844df4e4b336211222eb3b6a1ab8c913cf1e8c96750270138",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-27"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact",
-    "description": "Report a problem with a teaching pack, suggest an improvement, or ask a privacy question.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "0efba1fb5bb61e4bf73772ad20ff65494728ef8dd7de10408851ea956ab32374",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:05a46626bbea24c6d0555be45dd91538ea35982789cfc1d6cc7b6340a27df796",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-27"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service",
-    "description": "Read the terms for preparing, editing, and printing math teaching materials.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms of Service",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "89b53cacc2cff3e1b122e777313b56699943e76920fbf262ab620f804f91b5db",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:9a3fedd9abe9ddba9adf95a9c4f3d083703c2e61fed832891ef60f29faf0cba4",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-27"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy",
-    "description": "Learn what browser storage is used for and how to clear it.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie Policy",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "2c5a740e19335e8650c9ce4eb4cec44cb70b041a97f74c2f46b75d389263b676",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:26b20672275e41804c34da4fec9a7b6a24ae14cb661c4be058d0fdddfe270498",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-27"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Free AI Lesson Plan Generator for Teachers",
+      "description": "Preview a free AI Lesson Plan Generator for Grades 3–5 math. Edit and print a sample teaching pack while live generation is unavailable.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Lesson Plan Generator",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "4401e0ad716bb4d44712fb13661b254d06e8399f1f6a91ffecd0c803dc120497",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:e182e48f7788567b38e6d20b43266744ab785a5fa4bd82a6bddcfe80bceedb79",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-27"
+    },
+    {
+      "path": "/emergency-sub-plans/",
+      "contentKey": "emergency-sub-plans",
+      "title": "Emergency Sub Plans for Elementary Math",
+      "description": "Print a 45-minute fourth-grade multiplication review with a one-page substitute guide, independent work, and a no-device backup activity.",
+      "index": false,
+      "canonical": "/emergency-sub-plans/",
+      "navLabel": "Emergency Sub Plans",
+      "role": "tool_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/emergency-sub-plans/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1c51ed2aed0ac90bbf72ae828146c4e00c4eeb0074ed6c4ecf6c5440e3ad3c11",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:6e652153d82024bf5664d9e9a969cd44d658a27ab40231e0a21474cb7f67af0c",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-27"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy",
+      "description": "See which teaching settings are sent for generation, where drafts are saved, and how to make a privacy request.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "0ed1e235bb2c2ce19ff90a905f18bd5daf22bac31ebdbdc81876c1dedd0c7b2b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a687298ed98d8d1844df4e4b336211222eb3b6a1ab8c913cf1e8c96750270138",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-27"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact",
+      "description": "Report a problem with a teaching pack, suggest an improvement, or ask a privacy question.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "0efba1fb5bb61e4bf73772ad20ff65494728ef8dd7de10408851ea956ab32374",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:05a46626bbea24c6d0555be45dd91538ea35982789cfc1d6cc7b6340a27df796",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-27"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service",
+      "description": "Read the terms for preparing, editing, and printing math teaching materials.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Service",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "89b53cacc2cff3e1b122e777313b56699943e76920fbf262ab620f804f91b5db",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:9a3fedd9abe9ddba9adf95a9c4f3d083703c2e61fed832891ef60f29faf0cba4",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-27"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy",
+      "description": "Learn what browser storage is used for and how to clear it.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "2c5a740e19335e8650c9ce4eb4cec44cb70b041a97f74c2f46b75d389263b676",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:26b20672275e41804c34da4fec9a7b6a24ae14cb661c4be058d0fdddfe270498",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-27"
+    }
+  ],
   "nav": [
-  {
-    "label": "Emergency Sub Plans",
-    "href": "/emergency-sub-plans/"
-  }
-],
+    {
+      "label": "Emergency Sub Plans",
+      "href": "/emergency-sub-plans/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#84deef",
-  "surface": "#ffffff",
-  "text": "#082e40",
-  "accent": "#004a63",
-  "font": "Commissioner, sans-serif"
-},
-  "visual": {
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [],
-  "typeScale": 1.32,
-  "headingWeight": 800,
-  "headingCase": "none",
-  "contentMeasure": 80,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#84deef",
     "surface": "#ffffff",
     "text": "#082e40",
     "accent": "#004a63",
-    "secondary": "#e1f7fb",
-    "gradient": {
-      "angle": 165,
-      "from": "#74ccde",
-      "to": "#5cb2c5"
+    "font": "Commissioner, sans-serif"
+  },
+  "visual": {
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [],
+    "typeScale": 1.32,
+    "headingWeight": 800,
+    "headingCase": "none",
+    "contentMeasure": 80,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#84deef",
+      "surface": "#ffffff",
+      "text": "#082e40",
+      "accent": "#004a63",
+      "secondary": "#e1f7fb",
+      "gradient": {
+        "angle": 165,
+        "from": "#74ccde",
+        "to": "#5cb2c5"
+      },
+      "font": "Commissioner, sans-serif",
+      "headingFont": "Figtree, sans-serif"
     },
-    "font": "Commissioner, sans-serif",
-    "headingFont": "Figtree, sans-serif"
-  },
-  "variantDefaults": {},
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1,
-      "section": 1.1
+    "variantDefaults": {},
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1.1
+      },
+      "textureOpacity": 0
     },
-    "textureOpacity": 0
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "The answer key follows your edits.",
+      "lede": "Prepare a timed math lesson and print separate student and teacher copies."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "The answer key follows your edits.",
-    "lede": "Prepare a timed math lesson and print separate student and teacher copies."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
   "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
-      },
-      {
-        "type": "hero"
-      },
-      {
-        "type": "tool",
-        "variant": "题号旁同步重分等长条，教师版才显答案",
-        "source": "tool",
-        "capability": "math-pack"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "timeline",
-            "source": "sample",
-            "span": 8
-          },
-          {
-            "type": "media",
-            "source": "sample",
-            "span": 4
-          }
-        ]
-      },
-      {
-        "type": "steps",
-        "source": "workflow-and-limits"
-      },
-      {
-        "type": "actions",
-        "source": "back-to-tool"
-      },
-      {
-        "type": "footer"
-      }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/emergency-sub-plans/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "tool",
-          "variant": "四年级乘法45分钟纸笔代课",
-          "capability": "math-pack"
-        },
-        {
-          "type": "timeline",
-          "source": "substitute-instructions"
-        },
-        {
-          "type": "steps",
-          "source": "printable-activities"
-        },
-        {
-          "type": "prose",
-          "source": "before-generating"
-        },
-        {
-          "type": "actions",
-          "source": "back-to-tool"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "actions",
-          "variant": "form data-shipsite-contact with status"
-        },
-        {
-          "type": "prose",
-          "source": "what-to-include"
-        },
-        {
-          "type": "prose",
-          "source": "support-scope"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "generation"
-        },
-        {
-          "type": "prose",
-          "source": "drafts"
-        },
-        {
-          "type": "prose",
-          "source": "analytics"
-        },
-        {
-          "type": "prose",
-          "source": "requests"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "acceptable-use"
-        },
-        {
-          "type": "prose",
-          "source": "review-and-liability"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "necessary-storage"
-        },
-        {
-          "type": "prose",
-          "source": "clear-storage"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
     "root": {
       "type": "shell",
       "children": [
@@ -477,231 +286,435 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/emergency-sub-plans/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "四年级乘法45分钟纸笔代课",
+            "capability": "math-pack"
+          },
+          {
+            "type": "timeline",
+            "source": "substitute-instructions"
+          },
+          {
+            "type": "steps",
+            "source": "printable-activities"
+          },
+          {
+            "type": "prose",
+            "source": "before-generating"
+          },
+          {
+            "type": "actions",
+            "source": "back-to-tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "form data-shipsite-contact with status"
+          },
+          {
+            "type": "prose",
+            "source": "what-to-include"
+          },
+          {
+            "type": "prose",
+            "source": "support-scope"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "generation"
+          },
+          {
+            "type": "prose",
+            "source": "drafts"
+          },
+          {
+            "type": "prose",
+            "source": "analytics"
+          },
+          {
+            "type": "prose",
+            "source": "requests"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "prose",
+            "source": "review-and-liability"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "necessary-storage"
+          },
+          {
+            "type": "prose",
+            "source": "clear-storage"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "题号旁同步重分等长条，教师版才显答案",
+            "source": "tool",
+            "capability": "math-pack"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "timeline",
+                "source": "sample",
+                "span": 8
+              },
+              {
+                "type": "media",
+                "source": "sample",
+                "span": 4
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "source": "workflow-and-limits"
+          },
+          {
+            "type": "actions",
+            "source": "back-to-tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "math-pack",
-    "title": "Generate Free Teaching Pack",
-    "jtbd": "Use grade, math topic, duration, level, materials and lesson mode to generate an editable Grades 3–5 math pack with AI teaching notes, a timed plan, practice, answers, an exit ticket and homework; recheck edits and export separate Letter PD",
-    "inputs": [
-      {
-        "id": "grade",
-        "kind": "select",
-        "label": "Grade",
-        "required": true,
-        "options": [
-          {
-            "value": "3",
-            "label": "3"
-          },
-          {
-            "value": "4",
-            "label": "4"
-          },
-          {
-            "value": "5",
-            "label": "5"
-          }
-        ]
-      },
-      {
-        "id": "topic",
-        "kind": "select",
-        "label": "Math topic",
-        "required": true,
-        "options": [
-          {
-            "value": "addition",
-            "label": "Addition"
-          },
-          {
-            "value": "subtraction",
-            "label": "Subtraction"
-          },
-          {
-            "value": "multiplication",
-            "label": "Multiplication"
-          },
-          {
-            "value": "division",
-            "label": "Division"
-          },
-          {
-            "value": "fractions",
-            "label": "Adding fractions"
-          }
-        ]
-      },
-      {
-        "id": "duration",
-        "kind": "number",
-        "label": "Lesson length (min)",
-        "required": true
-      },
-      {
-        "id": "level",
-        "kind": "select",
-        "label": "Class level",
-        "required": true,
-        "options": [
-          {
-            "value": "support",
-            "label": "Needs support"
-          },
-          {
-            "value": "on",
-            "label": "On level"
-          },
-          {
-            "value": "challenge",
-            "label": "Ready for a challenge"
-          }
-        ]
-      },
-      {
-        "id": "materials",
-        "kind": "text",
-        "label": "Materials",
-        "placeholder": "Leave blank for a no-materials lesson"
-      },
-      {
-        "id": "mode",
-        "kind": "select",
-        "label": "Lesson mode",
-        "required": true,
-        "options": [
-          {
-            "value": "daily",
-            "label": "Lesson Plan"
-          },
-          {
-            "value": "sub",
-            "label": "Emergency Sub Plan"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "Teaching pack",
-      "description": "可编辑分时计划、教学提示与误区、练习逐题答案、离堂测、作业，代课加一页说明、独立活动、备用题与反馈栏；本机改题精确重算，分开打印下载师生信纸文件。"
-    },
-    "acceptance": [
-      {
-        "id": "fifths",
-        "given": {
-          "grade": "5",
-          "topic": "fractions",
-          "duration": "45",
-          "level": "on",
-          "materials": "Pencil and paper",
-          "mode": "daily"
+    {
+      "id": "math-pack",
+      "title": "Generate Free Teaching Pack",
+      "jtbd": "Use grade, math topic, duration, level, materials and lesson mode to generate an editable Grades 3–5 math pack with AI teaching notes, a timed plan, practice, answers, an exit ticket and homework; recheck edits and export separate Letter PD",
+      "inputs": [
+        {
+          "id": "grade",
+          "kind": "select",
+          "label": "Grade",
+          "required": true,
+          "options": [
+            {
+              "value": "3",
+              "label": "3"
+            },
+            {
+              "value": "4",
+              "label": "4"
+            },
+            {
+              "value": "5",
+              "label": "5"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Timed plan"
-          },
-          {
-            "kind": "contains",
-            "value": "Teacher key"
-          },
-          {
-            "kind": "contains",
-            "value": "Exit ticket"
-          },
-          {
-            "kind": "contains",
-            "value": "Homework"
-          }
-        ]
-      },
-      {
-        "id": "cover",
-        "given": {
-          "grade": "4",
-          "topic": "multiplication",
-          "duration": "45",
-          "level": "on",
-          "materials": "Pencil and paper",
-          "mode": "sub"
+        {
+          "id": "topic",
+          "kind": "select",
+          "label": "Math topic",
+          "required": true,
+          "options": [
+            {
+              "value": "addition",
+              "label": "Addition"
+            },
+            {
+              "value": "subtraction",
+              "label": "Subtraction"
+            },
+            {
+              "value": "multiplication",
+              "label": "Multiplication"
+            },
+            {
+              "value": "division",
+              "label": "Division"
+            },
+            {
+              "value": "fractions",
+              "label": "Adding fractions"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Substitute guide"
+        {
+          "id": "duration",
+          "kind": "number",
+          "label": "Lesson length (min)",
+          "required": true
+        },
+        {
+          "id": "level",
+          "kind": "select",
+          "label": "Class level",
+          "required": true,
+          "options": [
+            {
+              "value": "support",
+              "label": "Needs support"
+            },
+            {
+              "value": "on",
+              "label": "On level"
+            },
+            {
+              "value": "challenge",
+              "label": "Ready for a challenge"
+            }
+          ]
+        },
+        {
+          "id": "materials",
+          "kind": "text",
+          "label": "Materials",
+          "placeholder": "Leave blank for a no-materials lesson"
+        },
+        {
+          "id": "mode",
+          "kind": "select",
+          "label": "Lesson mode",
+          "required": true,
+          "options": [
+            {
+              "value": "daily",
+              "label": "Lesson Plan"
+            },
+            {
+              "value": "sub",
+              "label": "Emergency Sub Plan"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Teaching pack",
+        "description": "可编辑分时计划、教学提示与误区、练习逐题答案、离堂测、作业，代课加一页说明、独立活动、备用题与反馈栏；本机改题精确重算，分开打印下载师生信纸文件。"
+      },
+      "acceptance": [
+        {
+          "id": "fifths",
+          "given": {
+            "grade": "5",
+            "topic": "fractions",
+            "duration": "45",
+            "level": "on",
+            "materials": "Pencil and paper",
+            "mode": "daily"
           },
-          {
-            "kind": "contains",
-            "value": "Independent practice"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Timed plan"
+            },
+            {
+              "kind": "contains",
+              "value": "Teacher key"
+            },
+            {
+              "kind": "contains",
+              "value": "Exit ticket"
+            },
+            {
+              "kind": "contains",
+              "value": "Homework"
+            }
+          ]
+        },
+        {
+          "id": "cover",
+          "given": {
+            "grade": "4",
+            "topic": "multiplication",
+            "duration": "45",
+            "level": "on",
+            "materials": "Pencil and paper",
+            "mode": "sub"
           },
-          {
-            "kind": "contains",
-            "value": "Early-finisher backup"
-          }
-        ]
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Substitute guide"
+            },
+            {
+              "kind": "contains",
+              "value": "Independent practice"
+            },
+            {
+              "kind": "contains",
+              "value": "Early-finisher backup"
+            }
+          ]
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "Every generation sends only structured teaching settings and problem data through this site’s server to DeepSeek. Do not enter student information."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Use grade, math topic, duration, level, materials and lesson mode to generate an editable Grades 3–5 math pack with AI teaching notes, a timed plan, practice, answers, an exit ticket and homework; recheck edits and export separate Letter PDFs."
     ],
-    "execution": "server",
-    "privacy": "upload-ephemeral",
-    "privacyNote": "Every generation sends only structured teaching settings and problem data through this site’s server to DeepSeek. Do not enter student information."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Use grade, math topic, duration, level, materials and lesson mode to generate an editable Grades 3–5 math pack with AI teaching notes, a timed plan, practice, answers, an exit ticket and homework; recheck edits and export separate Letter PDFs."],"requiresAuth":false,"requiresBilling":false},
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": null,
   "assetPlan": [],
   "recipeCss": ":root{--background:#84deef;--text:#082e40;--accent:#004a63;--surface:#ffffff;--surface-alt:#e1f7fb;--on-accent:#ffffff;--line:#507680;--radius:12px}body{background:var(--background);color:var(--text);font-family:Commissioner,sans-serif;line-height:1.55}h1,h2,h3{font-family:Figtree,sans-serif;font-weight:800;letter-spacing:-.035em}.ss-tool{background:white;border-radius:24px;border:none}.ss-tool article{background:var(--surface-alt);border-radius:24px}a,summary{color:var(--accent);text-decoration:underline;font-weight:700}input,textarea,select,button,.ss-secondary{appearance:none;background:white;color:var(--text);border:2px solid var(--line);border-radius:var(--radius);font:inherit}.ss-primary{background:var(--accent);color:white;border-color:var(--accent)}:is(button,input,select,textarea,a,summary):hover{outline:3px solid #006583;outline-offset:2px}.ss-primary:hover{background:#003448}:is(button,input,select,textarea):active{filter:brightness(.8);transform:translateY(2px)}:focus-visible{outline:4px solid #006583;outline-offset:3px}button:disabled,button[aria-disabled=true],input:disabled,select:disabled{background:#b5dce5;color:#264b57;border-color:#507680}[data-state=result] article,[data-state=sample] article{animation:enter .18s ease-out}@keyframes enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){[data-state=result] article,[data-state=sample] article{animation:none}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "math-pack"
+    "executableCapabilityIds": [
+      "math-pack"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Commissioner:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Commissioner:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Teaching",
-    "links": [
-      {
-        "label": "Lesson Plan Generator",
-        "href": "/"
-      },
-      {
-        "label": "Emergency Sub Plans",
-        "href": "/emergency-sub-plans/"
-      }
-    ]
-  },
-  {
-    "title": "Site information",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Terms of Service",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie Policy",
-        "href": "/cookies/"
-      }
-    ]
-  }
-],
+    {
+      "title": "Teaching",
+      "links": [
+        {
+          "label": "Lesson Plan Generator",
+          "href": "/"
+        },
+        {
+          "label": "Emergency Sub Plans",
+          "href": "/emergency-sub-plans/"
+        }
+      ]
+    },
+    {
+      "title": "Site information",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
   "footerNote": "An independent site run by its owner."
 }

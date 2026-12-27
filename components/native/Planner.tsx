@@ -62,7 +62,7 @@ export function Planner({emergency=false}:{emergency?:boolean}){
    <div id="lesson-options" hidden={!open}>{open&&<Fields columns={2}>{fields.slice(3,5).map(control)}</Fields>}</div>
    {saved&&<button className="quiet" disabled={busy} onClick={()=>{set(saved);save(undefined);status('idle');fail(undefined)}}>{t.return}</button>}
   </div>
-  <small>{t.privacy}</small>
+  <small role="status">{t.privacy}</small>
   <PrimaryAction className="start" data-tool-run="" aria-disabled={!valid||busy} onClick={run}>{busy?t.working:!valid?t.missing:t.generate}</PrimaryAction>
   {busy?<div className="work"><progress aria-label={t.working}/><button className="quiet" onClick={()=>stop('cancel')}>{t.stop}</button></div>:<small>{t.hint}</small>}
   {error&&error!=='minutes'&&<p role="alert">{t.errors[error]}</p>}

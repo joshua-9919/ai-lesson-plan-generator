@@ -8,6 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-27 · 现有私有预览修复验收补充：应龙核对后端调用契约和已有费用授权，后羿用四年级乘法四十五分钟冷启动核实云端往返、动态生成内容和零模型下载，固定拒绝或模板均不得通过。 — owner's words: "将真实服务端调用、非模板教案成功返回、无本地下载纳入已有修复验收，禁止只改文案。" (from dijiang:turn_5a0a87103efb488e8bcc)
 - 2026-12-27 · 既有跟进须在私有预览交付前检查应龙工程输入中本站专用密钥声明与 DeepSeek 官方指定模型服务端调用，缺项串行补齐，仅私有预览。确认声明立即查重建安全卡并回报实际链接。 — owner's words: "该项必须在私有预览前处理，不得依赖正式上线。" (from dijiang:turn_a8c7df0ce6ce4ade95bb)
 - 2026-12-27 · 既有云端修订必须落实 orq_r6ozlx0r5x、orq_r1k3to8j13：应龙先在本站后端契约声明独立运行时密钥 DEEPSEEK_API_KEY 及类型化操作，仅站主安全卡配置，不复用其他密钥；仅私有预览，核验指定模型可用性，禁止静默替换。 — owner's words: "将既有云端改造队列补充指定为 DeepSeek 官方 https://api.deepseek.com 模型 deepseek-flash，服务端生成/重写/调难，密钥仅用服务端环境变量，不进入客户端、日志或 URL。无密钥时明确缺配置，不下载本地模型、不假成功。沿用原隐私、限流、数学验算及验收规则，合并到现有待执行任务，不重复启动；仅私有预览，不上线、不合并、不开收款。" (from dijiang:turn_df9f27aa0fd341249112)
 - 2026-12-27 · 本站强制覆盖旧产品、设计、文案、工程和验收的纯端侧方案，旧版及缺真实三端证据均不得通过；只做私有预览。 — owner's words: "生成、重写和调难均取消 SmolLM2、Transformers.js、ONNX、WebGPU/WASM 本地模型、缓存和所有下载入口/回退，清理旧文案。改为本站服务端调用已有授权的云端轻量 AI API 生成教学说明，仅传必要结构化非身份教学参数，密钥仅在服务端，禁收学生资料、禁日志记录正文，更新隐私页和生成前说明，不得再称全部在本机。不得擅自开户、付费或扩大预算；无可用授权时明确报缺口，禁假成功。" (from dijiang:turn_67d617aaa9e3451fb898)
@@ -23,7 +24,7 @@ _(none yet)_
 - 2026-12-27 · 接续方案补充：模板直入同编辑器，切换不丢工作；精选模板、说明、质量隐私、常见问题、再生成。桌面编辑预览，手机快速代课。分时教案、提示易错点、练习逐题答案、离堂测、作业同目标；代课加一页说明、无设备独立任务、提前完成活动、反馈栏。师生分开美式信纸文件，题号一致题干完整，学生版无答案提示；改题独立重算，无法验证禁止导出错误答案，提醒教师审核，不收学生身份、不记输入原文。 (from dijiang:turn_b20010057bdd4b16adda)
 
 ## Open issues
-_(none yet)_
+- 2026-12-27 · QA keeps finding: real-use-run:math-pack: ambiguous sample input [data-tool-input="mode"], in Chromium — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_eebd648f-a5b-infra-qa)
 
 ## Lessons
 - 2026-12-27 · 模式用始终可选的单选组，进度条同步数值和阶段播报，结果状态直接触发分数条入场。 — why: 首页绘稿中深浅切换按钮易误认不可用，进度缺当前值，入场未绑定结果状态。 (from run_b7fc9050-05f-design)
