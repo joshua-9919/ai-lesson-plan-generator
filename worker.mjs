@@ -101,17 +101,7 @@ export function cspRouteKey(pathname) {
   return path === "" ? "/" : path;
 }
 
-// huggingface.co answers a model download whose Referer is a *.workers.dev
-// page with a 404 and no CORS header, while the same request with no Referer,
-// or with a custom-domain or pages.dev Referer, gets its CDN redirect and
-// Access-Control-Allow-Origin (measured 2026-11-17). Under
-// strict-origin-when-cross-origin every preview's on-device model failed to
-// load and the tool fell back silently (Mashup Creator HTDemucs). A page on
-// workers.dev (previews, dev Workers, a site with no domain yet) therefore
-// sends no Referer off its own origin; a site on its own domain keeps the
-// default policy, so ad networks, partners' referral reports and API keys
-// restricted by referrer still see where the visitor came from. Must stay
-// behavior-identical to referrerPolicyFor in worker.backend.mjs.
+// Preview hosts do not send referrers off-origin.
 export function referrerPolicyFor(requestUrl) {
   let host = "";
   try { host = new URL(requestUrl).hostname.toLowerCase(); } catch { /* unparsable: strictest */ return "same-origin"; }

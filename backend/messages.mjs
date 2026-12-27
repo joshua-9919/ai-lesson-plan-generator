@@ -1,3 +1,4 @@
+import {generation,plan} from "./generation.mjs";
 const reply=(status,error,extra={})=>Response.json(error?{error}:{ok:true},{status,headers:{'Cache-Control':'no-store',...extra}});
 const invalid=()=>reply(400,'invalid_request');
 const unavailable=()=>reply(503,'service_unavailable');
@@ -24,7 +25,7 @@ async function contact(req,db){
 }
 async function events(req,db){
  const data=await parse(req);
- if(!data||typeof data.name!=='string'||!/^[a-z][a-z0-9_]{1,39}$/.test(data.name)||['checkout_started','checkout_completed','purchase','refund'].includes(data.name))return invalid();
+ if(!data||typeof data.name!=='string'||!/^[a-z][a-z0-9_]{1,39}$/.test(data.name)||['trial_task','checkout_started','checkout_completed','purchase','refund'].includes(data.name))return invalid();
  const path=typeof data.path==='string'?data.path.split(/[?#]/)[0]:'/';
  const props={};
  for(const key of ['site_version_id','probe','retry','reason','tool','operation','capability','where','mode','format','variant','moment','source','utm_source','utm_medium','utm_campaign','utm_content','duration_ms','kind','step','error','page_role','experiment','offer','tier','placement','funnel','result','device','referrer_host']){
@@ -37,6 +38,8 @@ async function events(req,db){
 }
 export async function siteApi(request,env){
  const path=new URL(request.url).pathname;
+ if(path==="/api/pay/plan")return plan(request);
+ if(path==="/api/math-pack/generate")try{return await generation(request,env)}catch{return unavailable()}
  if(!['/api/_site/contact','/api/_site/events'].includes(path))return null;
  if(request.method!=='POST')return reply(405,'method_not_allowed',{Allow:'POST'});
  try{return await (path.endsWith('contact')?contact:events)(request,env.DB)}catch{return unavailable()}

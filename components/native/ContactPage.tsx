@@ -11,6 +11,6 @@ export default function ContactPage(){
  <form id="message" data-shipsite-contact="" onSubmit={async e=>{e.preventDefault();const form=e.currentTarget;if(state==='pending')return;set('pending');try{const response=await fetch('/api/_site/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});if(response.ok&&(await response.json()).ok){form.reset();set('sent')}else set(response.status===429?'limit':response.status===400?'invalid':'failed')}catch{set('failed')}}}>
  <Field label={t.email} htmlFor="email"><input id="email" required type="email" name="email" autoComplete="email" maxLength={254} readOnly={state==='pending'}/></Field>
  <Field label={t.message} htmlFor="note"><textarea id="note" required name="message" rows={6} maxLength={5000} readOnly={state==='pending'}/></Field><p>{t.warning}</p>
- <PrimaryAction type="submit" disabled={state==='pending'} aria-busy={state==='pending'}>{state==='pending'?t.pending:c.ctas[0].label}</PrimaryAction><p data-shipsite-status="" role="status" aria-live="polite">{t[state]}</p></form>
+ <PrimaryAction type="submit" disabled={state==='pending'} aria-busy={state==='pending'}>{state==='pending'?t.pending:t.send}</PrimaryAction><p data-shipsite-status="" role="status" aria-live="polite">{t[state]}</p></form>
  </Section></main><SiteFooter/></>
 }

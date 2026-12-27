@@ -34,6 +34,11 @@
       "id": "requests",
       "title": "Privacy Requests",
       "body": "Use the [contact form](/contact/) to ask about access or deletion without including student information."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "No file upload is needed for a teaching pack. Your browser prepares the teacher and student PDFs without sending either file to the server."
     }
   ],
   "schema": {
