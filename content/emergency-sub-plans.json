@@ -1,0 +1,72 @@
+{
+  "title": "Emergency Sub Plans for Elementary Math",
+  "description": "Preview a 45-minute, no-device fourth-grade multiplication lesson and bring it into the lesson editor.",
+  "h1": "Emergency Sub Plans",
+  "heroText": "This sample gives a substitute teacher a 45-minute Grade 4 multiplication review with pencils, paper, and a board. No devices needed.",
+  "ctas": [
+    {
+      "label": "Use This Sub Plan",
+      "href": "/?template=grade-4-multiplication#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "substitute-instructions",
+      "title": "One-page teacher handoff",
+      "body": "Today’s goal: multiply a two-digit number by a one-digit number by breaking the larger number into tens and ones. Review this page and the answer notes before handing out the student activity.",
+      "steps": [
+        {
+          "title": "0–5 min: Warm up",
+          "body": "Write 4 × 6 and 4 × 20 on the board. Ask students to solve both on paper, then share how the second problem uses tens."
+        },
+        {
+          "title": "5–15 min: Model and practice",
+          "body": "Work through 4 × 23 as 4 × 20 + 4 × 3 = 92. Have pairs try 3 × 26. If students multiply only the tens, point to the ones and ask what is missing."
+        },
+        {
+          "title": "15–35 min: Independent work",
+          "body": "Give students the problems below. Ask them to show the two products before adding. Early finishers can use the extension on the same sheet."
+        },
+        {
+          "title": "35–45 min: Close and collect",
+          "body": "Have students explain one answer to a partner, then complete the exit ticket alone. Collect it before dismissal. Answer notes: warm-up 24 and 80; pair work 78; independent work 72, 85, and 112 crayons; exit ticket 96. Extension examples: 4 × 21 = 84 and 4 × 23 = 92."
+        }
+      ]
+    },
+    {
+      "id": "printable-activities",
+      "title": "Student activity sheet",
+      "body": "Show how you split the two-digit factor into tens and ones. Write both products before finding the total.",
+      "items": [
+        {
+          "title": "Independent practice",
+          "body": "1. Solve 3 × 24. 2. Solve 5 × 17. 3. There are 28 crayons in each box. How many crayons are in 4 boxes?"
+        },
+        {
+          "title": "Finished early?",
+          "body": "Write two different two-digit numbers that give a product between 80 and 100 when multiplied by 4. Show how you checked both."
+        },
+        {
+          "title": "Exit ticket",
+          "body": "Solve 6 × 16. Circle the part of your work that shows the product of the tens."
+        }
+      ]
+    },
+    {
+      "id": "template",
+      "title": "Before you adapt it",
+      "body": "The sample moves into the [lesson planner](/) without starting a new generation. Change it to fit the work your class has already covered."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Emergency Sub Plans",
+    "url": "https://site.example/emergency-sub-plans/",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Lesson Plan Generator"
+    }
+  }
+}

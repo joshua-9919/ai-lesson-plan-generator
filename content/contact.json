@@ -1,0 +1,35 @@
+{
+  "title": "Contact | AI Lesson Plan Generator",
+  "description": "Report a lesson, answer key, printing, or privacy issue to the site owner.",
+  "h1": "Contact",
+  "heroText": "Send a message to the owner of AI Lesson Plan Generator using the form on this page. There is no set response time.",
+  "ctas": [
+    {
+      "label": "Send Message",
+      "href": "/contact/#message",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "results",
+      "title": "Lesson or printing issues",
+      "body": "For a wrong result, include the grade, topic, problem number, and expected answer. For a printing issue, include your device, browser, which version you printed, and where the page breaks."
+    },
+    {
+      "id": "requests",
+      "title": "Feature and privacy requests",
+      "body": "For a feature request, describe the classroom task you could not finish. For a privacy request, describe what you want corrected or removed; leave out student details and whole lesson drafts."
+    },
+    {
+      "id": "scope",
+      "title": "Classroom decisions",
+      "body": "The owner can help with the site, not assess individual students or approve materials for your school."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "url": "https://site.example/contact/"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Privacy Policy",
+  "description": "Learn what stays in your browser, what is counted anonymously, and how to clear local lesson drafts.",
+  "h1": "Privacy Policy",
+  "heroText": "AI Lesson Plan Generator is an independent site run by its owner. The [lesson planner](/) works in your browser; it does not send your lesson content to a server for generation.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "lesson-data",
+      "title": "Lesson data",
+      "body": "Leave out student names, IDs, contact details, and anything else that could identify a child. Use general descriptions of the class instead."
+    },
+    {
+      "id": "retention",
+      "title": "Drafts on this device",
+      "body": "Saved drafts stay in this browser and do not sync. Clearing the site’s browser data removes local drafts and the local generation count. Keep downloaded copies you need before clearing data or switching devices."
+    },
+    {
+      "id": "analytics",
+      "title": "Anonymous counts",
+      "body": "We use anonymous totals to count successful generations, exports, and draft reuse. These counts do not include the text you enter or the text in your teaching pack."
+    },
+    {
+      "id": "requests",
+      "title": "Messages and privacy requests",
+      "body": "The site stores what you send through the [contact form](/contact/) so the owner can respond. Use that form to ask about your information or request that the owner delete a message you sent."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "url": "https://site.example/privacy/",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Lesson Plan Generator"
+    }
+  }
+}

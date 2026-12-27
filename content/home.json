@@ -1,0 +1,153 @@
+{
+  "title": "Free AI Lesson Plan Generator for Teachers",
+  "description": "Use AI Lesson Plan Generator free to prepare Grades 3–5 math materials with checked answers and separate teacher and student PDFs.",
+  "h1": "Free AI Lesson Plan Generator for Teachers",
+  "heroText": "Use AI Lesson Plan Generator to prepare a Grades 3–5 math lesson plan with teacher prompts, a student worksheet, an answer key, an exit ticket, and homework.",
+  "ctas": [
+    {
+      "label": "Generate Free Teaching Pack",
+      "href": "/#tool",
+      "primary": true
+    },
+    {
+      "label": "Try an Example",
+      "href": "/#sample",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Your next math lesson",
+      "body": "Free: 3 successful new packs per browser per day. No sign-in or payment. Leave out student names and other identifying details."
+    },
+    {
+      "id": "sample",
+      "title": "Sample: Adding fractions",
+      "body": "This printable Grade 5 sample uses paper fraction strips and pencils. Students add fractions with unlike denominators by finding equal-size units first.",
+      "items": [
+        {
+          "title": "Teacher answer key",
+          "body": "Together: 3/4. Independent practice: 1/2 and 7/12. Exit ticket: 2/3. Homework: 5/8."
+        }
+      ],
+      "steps": [
+        {
+          "title": "5 min: Warm up",
+          "body": "Have students sketch two equal-length bars. Divide one into halves and the other into thirds. Ask which piece is larger and how they know."
+        },
+        {
+          "title": "10 min: Model the sum",
+          "body": "Show that 1/2 + 1/3 = 3/6 + 2/6 = 5/6. If students add denominators, ask what size piece each numerator counts. See [OpenStax’s common-denominator explanation](https://www.openstax.org/books/prealgebra-2e/pages/4-5-add-and-subtract-fractions-with-different-denominators) (December 27, 2026)."
+        },
+        {
+          "title": "20 min: Practice",
+          "body": "Solve 1/4 + 1/2 together, then assign 1/3 + 1/6 and 1/4 + 1/3 for independent practice."
+        },
+        {
+          "title": "10 min: Close the lesson",
+          "body": "Exit ticket: Add 1/2 + 1/6 and label the unit in your drawing. Homework: Add 1/4 + 3/8 and explain your denominator choice."
+        }
+      ]
+    },
+    {
+      "id": "workflow-and-limits",
+      "title": "From draft to handout",
+      "body": "Prepare for the grade, topic, class time, student level, and materials you have. For a handoff instead of your regular lesson, see the [no-device multiplication review](/emergency-sub-plans/).",
+      "steps": [
+        {
+          "title": "Make a draft",
+          "body": "The example fills in the lesson details without using a generation. On first use, your browser may need to download the files it uses to write teaching notes. You can cancel; an interrupted or failed run keeps your inputs and does not count."
+        },
+        {
+          "title": "Review the teaching notes",
+          "body": "AI writes the teaching explanations. Read them before class: look for common mistakes your students actually make, and check that the activities fit your room. Rewrite a section or regenerate it without starting over."
+        },
+        {
+          "title": "Check changes before printing",
+          "body": "Adjust problem difficulty or edit a question. The tool recalculates the linked answer independently of the AI and checks that the lesson segments add up. If a check fails, fix the flagged item or restore the last checked draft before exporting."
+        },
+        {
+          "title": "Print for the right reader",
+          "body": "Print or download separate US Letter PDFs: the teacher version carries the answers, and the student version leaves them out. Reuse your draft next time instead of starting over. See [what stays in your browser](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Plan your next class",
+      "body": "[Generate a teaching pack](/#tool)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How can I tell whether students understand why the denominators need to match?",
+      "answer": "Ask students to explain why one half and one third cannot be counted as two pieces of the same size. Then have them draw one whole and point to the equal-size pieces they could count instead."
+    },
+    {
+      "question": "What should I look for when I sort the exit tickets?",
+      "answer": "Separate arithmetic slips from misunderstandings about the size of the pieces. A student who writes the right answer with an uneven drawing may still need to revisit what equal parts of one whole means."
+    },
+    {
+      "question": "How can students check an unsimplified answer?",
+      "answer": "Have them divide the numerator and denominator by the same common factor. For example, dividing both parts of 6/8 by 2 gives 3/4 without changing the amount."
+    },
+    {
+      "question": "What can I do if the class needs more time on the example?",
+      "answer": "Keep the exit ticket and shorten independent practice. Ask students to complete one problem with a drawing instead of rushing through several; use their work to decide where to begin next time."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Lesson Plan Generator",
+        "url": "https://site.example/",
+        "applicationCategory": "EducationalApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can I tell whether students understand why the denominators need to match?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ask students to explain why one half and one third cannot be counted as two pieces of the same size. Then have them draw one whole and point to the equal-size pieces they could count instead."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I look for when I sort the exit tickets?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Separate arithmetic slips from misunderstandings about the size of the pieces. A student who writes the right answer with an uneven drawing may still need to revisit what equal parts of one whole means."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can students check an unsimplified answer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Have them divide the numerator and denominator by the same common factor. For example, dividing both parts of 6/8 by 2 gives 3/4 without changing the amount."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What can I do if the class needs more time on the example?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keep the exit ticket and shorten independent practice. Ask students to complete one problem with a drawing instead of rushing through several; use their work to decide where to begin next time."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

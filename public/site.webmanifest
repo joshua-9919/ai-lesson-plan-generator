@@ -1,0 +1,16 @@
+{
+  "name": "AI Lesson Plan Generator",
+  "short_name": "AI Lesson Plan Generator",
+  "description": "Create an editable Grades 3–5 math teaching pack with checked answers and separate US Letter teacher and student PDFs. No sign-in required.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffda55",
+  "theme_color": "#ffda55",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
