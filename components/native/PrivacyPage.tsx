@@ -1,0 +1,5 @@
+import {SiteHeader,SiteFooter} from '@/components/site/SiteChrome';
+import {Section} from '@/components/Layout';
+import {Contents,Related,Text} from './Reading';
+import c from '@/content/privacy.json';
+export default function PrivacyPage(){const index=<Contents sections={c.sections}/>; return <><SiteHeader path="/privacy/"/><main id="main" className="policies"><Section level={1} title={c.h1} band lead={c.heroText} aside={index}><Related/></Section>{c.sections.map(s=><Section key={s.id} id={s.id} title={s.title}><p><Text body={s.body}/></p></Section>)}</main><SiteFooter/></>}

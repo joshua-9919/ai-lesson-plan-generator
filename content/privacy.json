@@ -1,39 +1,45 @@
 {
-  "title": "Privacy Policy",
-  "description": "Learn what stays in your browser, what is counted anonymously, and how to clear local lesson drafts.",
+  "title": "Privacy Policy — AI Lesson Plan Generator",
+  "description": "Privacy Policy for AI Lesson Plan Generator: data practices, commitments, and how to reach the operator.",
   "h1": "Privacy Policy",
-  "heroText": "AI Lesson Plan Generator is an independent site run by its owner. The [lesson planner](/) works in your browser; it does not send your lesson content to a server for generation.",
+  "heroText": "This page states the privacy policy for AI Lesson Plan Generator. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "lesson-data",
-      "title": "Lesson data",
-      "body": "Leave out student names, IDs, contact details, and anything else that could identify a child. Use general descriptions of the class instead."
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+    },
+    {
+      "id": "processors",
+      "title": "Processors",
+      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings). No other party receives it."
     },
     {
       "id": "retention",
-      "title": "Drafts on this device",
-      "body": "Saved drafts stay in this browser and do not sync. Clearing the site’s browser data removes local drafts and the local generation count. Keep downloaded copies you need before clearing data or switching devices."
+      "title": "Retention",
+      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it. When that period ends, the data is deleted."
     },
     {
-      "id": "analytics",
-      "title": "Anonymous counts",
-      "body": "We use anonymous totals to count successful generations, exports, and draft reuse. These counts do not include the text you enter or the text in your teaching pack."
+      "id": "rights-contact",
+      "title": "Rights/Contact",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
     },
     {
-      "id": "requests",
-      "title": "Messages and privacy requests",
-      "body": "The site stores what you send through the [contact form](/contact/) so the owner can respond. Use that form to ask about your information or request that the owner delete a message you sent."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Privacy Policy",
-    "url": "https://site.example/privacy/",
-    "author": {
-      "@type": "Organization",
-      "name": "AI Lesson Plan Generator"
-    }
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-27"
   }
 }

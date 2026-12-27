@@ -1,24 +1,25 @@
 {
-  "title": "Cookie Policy",
-  "description": "See how the site uses browser storage and how to clear it.",
+  "title": "Cookie Policy — AI Lesson Plan Generator",
+  "description": "Cookie Policy for AI Lesson Plan Generator: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "AI Lesson Plan Generator is an independent site run by its owner.",
+  "heroText": "This page states the cookie policy for AI Lesson Plan Generator. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "storage",
-      "title": "Essential storage",
-      "body": "The site uses browser storage for features such as restoring your draft. It does not use advertising or tracking cookies, so there is no optional cookie setting to accept."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "clear",
-      "title": "Clear browser data",
-      "body": "Remove this site’s cookies and stored data in your browser settings if you no longer want to keep them. See the [Privacy Policy](/privacy/) before clearing a draft you want to keep."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "url": "https://site.example/cookies/"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-27"
   }
 }
