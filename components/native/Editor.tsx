@@ -6,13 +6,30 @@ import { worksheet as w, editorText as t } from '@/lib/ui-strings';
 import { track } from '@/lib/shipsite-events';
 
 type Props={pack:Pack; change:(next:Pack)=>void; restore?:Pack; undo?:Pack; busy:boolean;sample:boolean};
+// A repeat delivery on a later UTC date within seven days, once per window.
+// Keep only the day locally; no lesson, teacher or device identifier.
+function confirmDownload(){
+ track('download_confirmed');
+ try{
+  const key='math-confirmed-day', today=Math.floor(Date.now()/86400000);
+  const first=Number(localStorage.getItem(key));
+  if(!first||today<first||today-first>7){
+   localStorage.setItem(key,String(today));
+   localStorage.removeItem('math-repeat');
+  }else if(today>first&&!localStorage.getItem('math-repeat')){
+   localStorage.setItem('math-repeat','yes');
+   track('reuse_7d');
+  }
+ }catch{ /* Storage is optional; never interrupt delivery. */ }
+}
 function Delivery({pack,disabled,sample}:{pack:Pack; disabled:boolean;sample:boolean}){
  const [working,setWorking]=useState(''),[status,setStatus]=useState(''),[saved,setSaved]=useState(false),[received,setReceived]=useState(false),[reviewed,setReviewed]=useState(false),[weekly,setWeekly]=useState(false);
  async function deliver(teacher:boolean,print:boolean,name:string){
   if(working||disabled)return;
   setWorking(name);setStatus('');setSaved(false);
-  const tab=print?window.open('about:blank','_blank'):null;
+  let tab:Window|null=null;
   try{
+   if(print){tab=window.open('about:blank','_blank');if(!tab)throw Error()}
    const blob=await renderPdf(pack,teacher);
    const url=URL.createObjectURL(blob);
    setTimeout(()=>URL.revokeObjectURL(url),300000);
@@ -32,7 +49,7 @@ function Delivery({pack,disabled,sample}:{pack:Pack; disabled:boolean;sample:boo
    return <div key={role}>{[false,true].map(print=>{const name=print?`${t.print} ${role}`:`${role} ${t.pdf}`;
     return <button type="button" key={name} disabled={disabled||!!working} className={print?'quiet':'secondary'} onClick={()=>deliver(teacher,print,name)}>{working===name?t.loading:name}</button>})}</div>})}</div>
   <div role="status">{status}</div>
-  {!sample&&saved&&!received&&<button type="button" className="quiet" onClick={()=>{track('download_confirmed');setReceived(true)}}>{t.confirm}</button>}
+  {!sample&&saved&&!received&&<button type="button" className="quiet" onClick={()=>{confirmDownload();setReceived(true)}}>{t.confirm}</button>}
   {!sample&&received&&<div className="actions">
    {!reviewed?<button type="button" className="quiet" onClick={()=>{track('printable_confirmed');setReviewed(true)}}>{t.usable}</button>:<a href="/contact/">{t.feedback}</a>}
    {!weekly?<button type="button" className="quiet" onClick={()=>{track('weekly_interest');setWeekly(true)}}>{t.week}</button>:<span>{t.thanks}</span>}
@@ -47,7 +64,7 @@ export function Editor({pack:p,change,restore,undo,busy,sample}:Props){
   <div className="book-head"><h2>{sample?`${t.sample}: `:''}{w.grade} {s.grade}, {w.topics[s.topic]}</h2><strong>{s.minutes} {t.min} / {w.version} {p.version}</strong></div>
   <p>{t.review}</p>
   {!valid&&<p role="alert">{t.invalid} {errors.pack&&t.errors[errors.pack]}</p>}
-  <Delivery key={p.version} pack={p} disabled={busy||!valid} sample={sample}/>
+  <Delivery key={`${sample}:${s.grade}:${s.topic}:${s.mode}:${p.version}`} pack={p} disabled={busy||!valid} sample={sample}/>
   <div className="actions">
    {undo&&<button className="quiet" type="button" disabled={busy} onClick={()=>change(undo)}>{t.undo} {undo.version}</button>}
    {restore&&restore.version!==p.version&&<button className="quiet" type="button" disabled={busy} onClick={()=>change(restore)}>{t.restore} {restore.version}</button>}

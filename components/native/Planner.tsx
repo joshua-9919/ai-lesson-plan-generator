@@ -56,14 +56,14 @@ export function Planner({emergency=false}:{emergency?:boolean}){
  }
  return <div data-clarity-mask="true" data-capability="math-pack" data-operation="generate" data-state={state} data-shipsite-sample={draft.sample||undefined} data-error={error} data-tool="math-pack"><ToolFrame id="tool" label={t.title} state={state} error={error} input={<>
   <div className="settings ss-stack">
-   <div className="ss-cluster" role="radiogroup" aria-label={fields[5].label}>{fields[5].options.map(o=><label className="mode" key={o.value}><input type="radio" data-tool-input="mode" name="mode" value={o.value} checked={s.mode===o.value} disabled={busy} onChange={()=>select({...s,mode:o.value})}/>{o.label}</label>)}</div>
+   <Field htmlFor="mode" label={fields[5].label}><select id="mode" name="mode" data-tool-input="mode" size={2} value={s.mode} disabled={busy} onChange={e=>select({...s,mode:e.target.value})}>{fields[5].options.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}</select></Field>
    <Fields columns={3}>{fields.slice(0,3).map(control)}</Fields>
    <div className="ss-repel"><button className="quiet" aria-controls="lesson-options" aria-expanded={open} onClick={()=>expand(!open)}>{open?t.less:t.more}</button><button className="quiet" data-shipsite-sample="" disabled={busy} onClick={()=>{save(draft);set(prepared(s.mode==='sub'));fail(undefined);status('idle');reveal()}}>{t.try}</button></div>
-   <div id="lesson-options" hidden={!open}>{open&&<Fields columns={2}>{fields.slice(3,5).map(control)}</Fields>}</div>
+   <div id="lesson-options" hidden={!open}><Fields columns={2}>{fields.slice(3,5).map(control)}</Fields></div>
    {saved&&<button className="quiet" disabled={busy} onClick={()=>{set(saved);save(undefined);status('idle');fail(undefined)}}>{t.return}</button>}
   </div>
   <small role="status">{t.privacy}</small>
-  <PrimaryAction className="start" data-tool-run="" aria-disabled={!valid||busy} onClick={run}>{busy?t.working:!valid?t.missing:t.generate}</PrimaryAction>
+  <div className="ss-cluster"><PrimaryAction className="start" data-tool-run="" aria-disabled={!valid||busy} onClick={run}>{busy?t.working:!valid?t.missing:t.generate}</PrimaryAction></div>
   {busy?<div className="work"><progress aria-label={t.working}/><button className="quiet" onClick={()=>stop('cancel')}>{t.stop}</button></div>:<small>{t.hint}</small>}
   {error&&error!=='minutes'&&<p role="alert">{t.errors[error]}</p>}
   {!storage&&<p role="alert">{t.errors.storage}</p>}
