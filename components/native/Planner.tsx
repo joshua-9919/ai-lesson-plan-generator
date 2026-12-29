@@ -20,7 +20,7 @@ export function Planner({emergency=false}:{emergency?:boolean}){
  const restored=useRef<Draft|undefined>(undefined);
  const controller=useRef<AbortController|null>(null);
  const [state,status]=useState<'idle'|'working'|'success'|'error'>('idle');
- const [error,fail]=useState<keyof typeof t.errors>(),[open,expand]=useState(false);
+ const [error,fail]=useState<keyof typeof t.errors>();
  const busy=state==='working';
  const valid=/^\d+$/.test(s.duration)&&Number(s.duration)>=15&&Number(s.duration)<=120;
  function reveal(){requestAnimationFrame(()=>document.getElementById('pack-result')?.scrollIntoView({block:'start'}))}
@@ -47,16 +47,36 @@ export function Planner({emergency=false}:{emergency?:boolean}){
   }
   set({...draft,editedAt:Date.now(),pack:p,previous:pack,last:verify(p).valid?p:draft.last})}
  async function run(){
-  if(busy)return;
+  if(busy||controller.current)return;
   if(!valid){stop('minutes');document.getElementById('duration')?.focus();return}
   const token=new AbortController();controller.current=token;
   fail(undefined);status('working');
-  const timeout=setTimeout(()=>stop('load'),10000);
+  const timeout=setTimeout(()=>{if(controller.current===token)stop('load')},30000);
   try{
-   // In the closed preview no lesson content is transmitted, not even the settings.
-   const response=await fetch('/api/math-pack/generate',{method:'POST',signal:token.signal});
+   // Only enumerated values cross the network. Never forward draft or materials text.
+   for(const field of fields){
+    if(field.kind==='select'&&!field.options.some(option=>option.value===s[field.id]))throw Error();
+   }
+   const materials=!s.materials.trim()?'none':/^pencil and paper$/i.test(s.materials.trim())?'paper':'other';
+   const settings={grade:s.grade,topic:s.topic,duration:Number(s.duration),level:s.level,mode:s.mode,materials};
+   const response=await fetch('/api/math-pack/generate',{method:'POST',signal:token.signal,
+    headers:{'Content-Type':'application/json'},body:JSON.stringify({operation:'generate',settings})});
    const data=await response.json();
-   if(controller.current===token)stop(response.status===429?'limit':data.reason==='api_key_missing'?'missing':data.error==='deepseek_not_connected'?'closed':'load');
+   if(controller.current!==token)return;
+   if(!response.ok||data.error){
+    stop(response.status===429?'limit':data.reason==='api_key_missing'?'missing':data.error==='deepseek_not_connected'?'closed':'load');return;
+   }
+   const {notes}=data;
+   if(data.operation!=='generate'||data.model!=='deepseek-flash'||data.sample!==false||!Array.isArray(notes)||
+      notes.length!==t.lessonNotes.length||notes.some(line=>typeof line!=='string'||!line.trim()||line.length>600))throw Error();
+   const topics:Record<string,string>={addition:'place',subtraction:'place',multiplication:'multiply',division:'divide',fractions:'add'};
+   const next=assemble({...s.mode==='sub'?subExample:example,grade:s.grade,topic:topics[s.topic],
+    minutes:s.duration,level:s.level==='on'?'standard':s.level,materials},notes);
+   if(!verify(next).valid)throw Error();
+   controller.current=null;
+   if(pack)save(draft);
+   set({settings:s,pack:next,last:next,editedAt:Date.now()});status('success');reveal();
+   track('generation_success',{mode:s.mode});
   }catch{if(controller.current===token)stop('load')}finally{clearTimeout(timeout)}
  }
  function control(f:typeof fields[number]){
@@ -68,12 +88,13 @@ export function Planner({emergency=false}:{emergency?:boolean}){
   <div className="settings ss-stack">
    <div className="ss-cluster" role="radiogroup" data-tool-input="mode" aria-label={fields[5].label}>{fields[5].options.map(o=><label className="mode" key={o.value}><input type="radio" name="mode" value={o.value} checked={s.mode===o.value} disabled={busy} onChange={()=>select({...s,mode:o.value})}/>{o.label}</label>)}</div>
    <Fields columns={3}>{fields.slice(0,3).map(control)}</Fields>
-   <div className="ss-repel"><button className="quiet" aria-controls="lesson-options" aria-expanded={open} onClick={()=>expand(!open)}>{open?t.less:t.more}</button><button className="quiet" data-shipsite-sample="" disabled={busy} onClick={()=>{save(draft);set(prepared(s.mode==='sub'));fail(undefined);status('idle');reveal()}}>{t.try}</button></div>
-   <div id="lesson-options" hidden={!open}>{open&&<Fields columns={2}>{fields.slice(3,5).map(control)}</Fields>}</div>
+   <Fields columns={2}>{fields.slice(3,5).map(control)}</Fields>
+   <div className="ss-repel"><button className="quiet" data-shipsite-sample="" disabled={busy} onClick={()=>{save(draft);set(prepared(s.mode==='sub'));fail(undefined);status('idle');reveal()}}>{t.try}</button></div>
+
    {saved&&<button className="quiet" disabled={busy} onClick={()=>{set(saved);save(undefined);status('idle');fail(undefined)}}>{t.return}</button>}
   </div>
   <small role="status">{t.privacy}</small>
-  <PrimaryAction className="start" data-jtbd-action="generate" data-tool-run="" aria-disabled={!valid||busy} onClick={run}>{busy?t.working:!valid?t.missing:t.generate}</PrimaryAction>
+  <div className="ss-cluster"><PrimaryAction className="start" data-jtbd-action="generate" data-tool-run="" aria-disabled={!valid||busy} onClick={run}>{busy?t.working:!valid?t.missing:t.generate}</PrimaryAction></div>
   {busy?<div className="work"><progress aria-label={t.working}/><button className="quiet" onClick={()=>stop('cancel')}>{t.stop}</button></div>:<small>{t.hint}</small>}
   {error&&error!=='minutes'&&<p role="alert">{t.errors[error]}</p>}
   {!storage&&<p role="alert">{t.errors.storage}</p>}
