@@ -8,6 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-29 · 取代此前仅私有预览限制，真实云端生成、零模型下载、分版导出与发布检查通过后推进正式上线，沿用接域名任务，不扩大费用。 — owner's words: "此次明确要求推进正式上线，取代之前仅私有预览的范围。" (from dijiang:turn_80afd312cda745268535)
 - 2026-12-27 · 现有私有预览修复验收补充：应龙核对后端调用契约和已有费用授权，后羿用四年级乘法四十五分钟冷启动核实云端往返、动态生成内容和零模型下载，固定拒绝或模板均不得通过。 — owner's words: "将真实服务端调用、非模板教案成功返回、无本地下载纳入已有修复验收，禁止只改文案。" (from dijiang:turn_5a0a87103efb488e8bcc)
 - 2026-12-27 · 既有跟进须在私有预览交付前检查应龙工程输入中本站专用密钥声明与 DeepSeek 官方指定模型服务端调用，缺项串行补齐，仅私有预览。确认声明立即查重建安全卡并回报实际链接。 — owner's words: "该项必须在私有预览前处理，不得依赖正式上线。" (from dijiang:turn_a8c7df0ce6ce4ade95bb)
 - 2026-12-27 · 既有云端修订必须落实 orq_r6ozlx0r5x、orq_r1k3to8j13：应龙先在本站后端契约声明独立运行时密钥 DEEPSEEK_API_KEY 及类型化操作，仅站主安全卡配置，不复用其他密钥；仅私有预览，核验指定模型可用性，禁止静默替换。 — owner's words: "将既有云端改造队列补充指定为 DeepSeek 官方 https://api.deepseek.com 模型 deepseek-flash，服务端生成/重写/调难，密钥仅用服务端环境变量，不进入客户端、日志或 URL。无密钥时明确缺配置，不下载本地模型、不假成功。沿用原隐私、限流、数学验算及验收规则，合并到现有待执行任务，不重复启动；仅私有预览，不上线、不合并、不开收款。" (from dijiang:turn_df9f27aa0fd341249112)

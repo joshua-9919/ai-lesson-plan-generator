@@ -54,7 +54,7 @@ export function Planner({emergency=false}:{emergency?:boolean}){
   const common={id,name:id,'data-tool-input':id,disabled:busy,value:s[id],onChange:(e:React.ChangeEvent<HTMLInputElement|HTMLSelectElement>)=>select({...s,[id]:e.target.value})};
   return <Field key={id} htmlFor={id} label={f.label}>{f.kind==='number'?<><input type="number" min={15} max={120} inputMode="numeric" {...common} aria-invalid={!valid}/>{error==='minutes'&&<span role="alert">{t.errors.minutes}</span>}</>:f.kind==='text'?<input type="text" maxLength={80} placeholder={f.placeholder} {...common}/>:<select {...common}>{f.options.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}</select>}</Field>;
  }
- return <div data-capability="math-pack" data-operation="generate" data-state={state} data-shipsite-sample={draft.sample||undefined} data-error={error} data-tool="math-pack"><ToolFrame id="tool" label={t.title} state={state} error={error} input={<>
+ return <div data-clarity-mask="true" data-capability="math-pack" data-operation="generate" data-state={state} data-shipsite-sample={draft.sample||undefined} data-error={error} data-tool="math-pack"><ToolFrame id="tool" label={t.title} state={state} error={error} input={<>
   <div className="settings ss-stack">
    <div className="ss-cluster" role="radiogroup" aria-label={fields[5].label}>{fields[5].options.map(o=><label className="mode" key={o.value}><input type="radio" data-tool-input="mode" name="mode" value={o.value} checked={s.mode===o.value} disabled={busy} onChange={()=>select({...s,mode:o.value})}/>{o.label}</label>)}</div>
    <Fields columns={3}>{fields.slice(0,3).map(control)}</Fields>

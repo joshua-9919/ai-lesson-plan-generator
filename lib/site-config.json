@@ -716,5 +716,14 @@
       ]
     }
   ],
-  "footerNote": "An independent site run by its owner."
+  "footerNote": "An independent site run by its owner.",
+  "analyticsTags": {
+    "ga4": "G-XCNL7Z9EXD",
+    "clarity": "100nscvfyv5",
+    "gtm": "GTM-TSF3M8VK",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "ailessonplangenerator.org"
+    }
+  }
 }
