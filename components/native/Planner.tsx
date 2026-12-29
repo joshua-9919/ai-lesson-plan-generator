@@ -73,7 +73,7 @@ export function Planner({emergency=false}:{emergency?:boolean}){
    {saved&&<button className="quiet" disabled={busy} onClick={()=>{set(saved);save(undefined);status('idle');fail(undefined)}}>{t.return}</button>}
   </div>
   <small role="status">{t.privacy}</small>
-  <PrimaryAction className="start" data-tool-run="" aria-disabled={!valid||busy} onClick={run}>{busy?t.working:!valid?t.missing:t.generate}</PrimaryAction>
+  <PrimaryAction className="start" data-jtbd-action="generate" data-tool-run="" aria-disabled={!valid||busy} onClick={run}>{busy?t.working:!valid?t.missing:t.generate}</PrimaryAction>
   {busy?<div className="work"><progress aria-label={t.working}/><button className="quiet" onClick={()=>stop('cancel')}>{t.stop}</button></div>:<small>{t.hint}</small>}
   {error&&error!=='minutes'&&<p role="alert">{t.errors[error]}</p>}
   {!storage&&<p role="alert">{t.errors.storage}</p>}

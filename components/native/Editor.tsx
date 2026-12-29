@@ -11,8 +11,9 @@ function Delivery({pack,disabled,sample}:{pack:Pack; disabled:boolean;sample:boo
  async function deliver(teacher:boolean,print:boolean,name:string){
   if(working||disabled)return;
   setWorking(name);setStatus('');setSaved(false);
-  const tab=print?window.open('about:blank','_blank'):null;
+  let tab:Window|null=null;
   try{
+   if(print){tab=window.open('about:blank','_blank');if(!tab)throw Error()}
    const blob=await renderPdf(pack,teacher);
    const url=URL.createObjectURL(blob);
    setTimeout(()=>URL.revokeObjectURL(url),300000);
