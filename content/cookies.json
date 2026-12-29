@@ -8,7 +8,7 @@
     {
       "id": "cookies",
       "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "body": "The live site loads Microsoft Clarity, Google Analytics, Google Tag Manager and Plausible to understand page use. These services may use cookies or browser storage. Clarity can record interactions such as clicks and scrolling; page text is masked. You can block or clear cookies in your browser settings. Separately, the site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
       "id": "non-affiliation",
