@@ -23,6 +23,11 @@ export default function Measurement() {
       document.head.appendChild(script);
     }
     const { ga4, gtm, clarity, cloudflare, plausible } = tags;
+    // Start the container before other integrations can touch its shared queue.
+    if (gtm) load(`https://www.googletagmanager.com/gtm.js?id=${gtm}`, () => {
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    });
     if (ga4) load(`https://www.googletagmanager.com/gtag/js?id=${ga4}`, () => {
       w.dataLayer = w.dataLayer || [];
       w.gtag = function () { w.dataLayer!.push(arguments); };
@@ -33,10 +38,6 @@ export default function Measurement() {
       w.clarity = w.clarity || function () {
         (w.clarity!.q = w.clarity!.q || []).push(arguments);
       };
-    });
-    if (gtm) load(`https://www.googletagmanager.com/gtm.js?id=${gtm}`, () => {
-      w.dataLayer = w.dataLayer || [];
-      w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
     });
     if (cloudflare) load('https://static.cloudflareinsights.com/beacon.min.js', script => {
       script.setAttribute('data-cf-beacon', JSON.stringify({ token: cloudflare }));

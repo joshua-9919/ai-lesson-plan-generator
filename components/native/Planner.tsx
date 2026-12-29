@@ -3,10 +3,11 @@ import {useEffect,useRef,useState} from 'react';
 import {ToolFrame,Fields,Field,PrimaryAction} from '@/components/Layout';
 import {packControls as fields,plannerText as t} from '@/lib/ui-strings';
 import {type Pack,example,subExample,assemble,verify} from '@/lib/math-pack';
+import {track} from '@/lib/shipsite-events';
 import {Editor} from './Editor';
 
 type Choices={ [K in typeof fields[number]['id']]:string };
-type Draft={settings:Choices;pack?:Pack;last?:Pack;previous?:Pack;sample?:boolean};
+type Draft={settings:Choices;pack?:Pack;last?:Pack;previous?:Pack;editedAt?:number;sample?:boolean};
 function initial(sub:boolean):Draft{return {settings:{grade:sub?'4':'5',topic:sub?'multiplication':'fractions',duration:'45',mode:sub?'sub':'daily',level:'on',materials:'Pencil and paper'}}}
 function prepared(sub:boolean):Draft{
  const pack=assemble(sub?subExample:example,sub?t.subNotes:t.lessonNotes,true);
@@ -16,6 +17,7 @@ export function Planner({emergency=false}:{emergency?:boolean}){
  const key='math-work-v2-'+(emergency?'sub':'daily');
  const [draft,set]=useState<Draft>(()=>initial(emergency)),[saved,save]=useState<Draft>(),[loaded,ready]=useState(false),[storage,storageOk]=useState(true);
  const {settings:s,pack}=draft;
+ const restored=useRef<Draft|undefined>(undefined);
  const controller=useRef<AbortController|null>(null);
  const [state,status]=useState<'idle'|'working'|'success'|'error'>('idle');
  const [error,fail]=useState<keyof typeof t.errors>(),[open,expand]=useState(false);
@@ -25,6 +27,7 @@ export function Planner({emergency=false}:{emergency?:boolean}){
  useEffect(()=>{
   let d=initial(emergency);
   try{const cache=JSON.parse(localStorage.getItem(key)||'null');if(cache?.draft?.settings){d=cache.draft;save(cache.saved)}else if(!emergency){const old=JSON.parse(localStorage.getItem('math-work-v1')||'null')?.draft;if(old?.pack)d={...d,pack:old.pack,last:old.last,previous:old.previous}}}catch{storageOk(false)}
+  restored.current=d.pack&&!d.pack.sample?d:undefined;
   const template=new URLSearchParams(location.search).get('template');
   if(template==='sub'||template==='lesson'){
    save(d);d=prepared(template==='sub');history.replaceState(null,'',location.pathname+'#tool');reveal();
@@ -35,7 +38,14 @@ export function Planner({emergency=false}:{emergency?:boolean}){
  useEffect(()=>{if(loaded)try{localStorage.setItem(key,JSON.stringify({draft,saved}));storageOk(true)}catch{storageOk(false)}},[loaded,draft,saved,key]);
  function stop(reason:keyof typeof t.errors){controller.current?.abort();controller.current=null;fail(reason);status('error')}
  function select(settings:Choices){if(!busy){set({...draft,settings});status('idle');fail(undefined)}}
- function change(p:Pack){set({...draft,pack:p,previous:pack,last:verify(p).valid?p:draft.last})}
+ function change(p:Pack){
+  const prior=restored.current;
+  if(prior && prior.pack===pack && !p.sample){
+   const age=prior.editedAt?Date.now()-prior.editedAt:-1;
+   track('draft_reuse',{mode:prior.settings.mode==='sub'?'sub':'daily',age:age<0?'unknown':age<=604800000?'within_7d':'older'});
+   restored.current=undefined;
+  }
+  set({...draft,editedAt:Date.now(),pack:p,previous:pack,last:verify(p).valid?p:draft.last})}
  async function run(){
   if(busy)return;
   if(!valid){stop('minutes');document.getElementById('duration')?.focus();return}
@@ -56,7 +66,7 @@ export function Planner({emergency=false}:{emergency?:boolean}){
  }
  return <div data-clarity-mask="true" data-capability="math-pack" data-operation="generate" data-state={state} data-shipsite-sample={draft.sample||undefined} data-error={error} data-tool="math-pack"><ToolFrame id="tool" label={t.title} state={state} error={error} input={<>
   <div className="settings ss-stack">
-   <div className="ss-cluster" role="radiogroup" aria-label={fields[5].label}>{fields[5].options.map(o=><label className="mode" key={o.value}><input type="radio" data-tool-input="mode" name="mode" value={o.value} checked={s.mode===o.value} disabled={busy} onChange={()=>select({...s,mode:o.value})}/>{o.label}</label>)}</div>
+   <div className="ss-cluster" role="radiogroup" data-tool-input="mode" aria-label={fields[5].label}>{fields[5].options.map(o=><label className="mode" key={o.value}><input type="radio" name="mode" value={o.value} checked={s.mode===o.value} disabled={busy} onChange={()=>select({...s,mode:o.value})}/>{o.label}</label>)}</div>
    <Fields columns={3}>{fields.slice(0,3).map(control)}</Fields>
    <div className="ss-repel"><button className="quiet" aria-controls="lesson-options" aria-expanded={open} onClick={()=>expand(!open)}>{open?t.less:t.more}</button><button className="quiet" data-shipsite-sample="" disabled={busy} onClick={()=>{save(draft);set(prepared(s.mode==='sub'));fail(undefined);status('idle');reveal()}}>{t.try}</button></div>
    <div id="lesson-options" hidden={!open}>{open&&<Fields columns={2}>{fields.slice(3,5).map(control)}</Fields>}</div>
