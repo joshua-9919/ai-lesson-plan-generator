@@ -7,9 +7,11 @@ const browser=await ({chromium,webkit})[engine].launch();
 const report={controls:[],downloads:[],overflow:[],consoleErrors:[],failedRequests:[]};
 const record=(name,detail)=>report.controls.push({name,ok:true,detail});
 async function pdf(p,teacher,sub,width){
+ const started=Date.now();
  const button=p.locator('.delivery .secondary').nth(+teacher);
  const [download]=await Promise.all([p.waitForEvent('download'),button.click()]);
  const bytes=await readFile(await download.path());
+ const downloadMs=Date.now()-started;
  assert.equal(bytes.subarray(0,4).toString(),'%PDF');
  const task=getDocument({data:new Uint8Array(bytes),useSystemFonts:true});const doc=await task.promise;
  const pages=[];
@@ -26,7 +28,7 @@ async function pdf(p,teacher,sub,width){
  for(const [id,expression,value] of qs){const stem=(id+' '+expression.replace(/−/g,'-')).replace(/\s/g,'');assert(pages.some(page=>page.replace(/\s/g,'').includes(stem+(teacher?'='+value:''))),stem);}
  if(teacher){assert.match(text,/review/i);if(sub)assert.match(pages[0],/Substitute instructions.+No devices.+Early finishers.+Feedback for the teacher/)}
  else {assert.doesNotMatch(text,/Teacher|answer key|=|review|Feedback/i);if(sub)assert.match(text,/Work on your own/)}
- report.downloads.push({name:width+' '+download.suggestedFilename(),ok:true,type:'%PDF',bytes:bytes.length,pages:pages.length});
+ report.downloads.push({name:width+' '+download.suggestedFilename(),ok:true,type:'%PDF',downloadMs,bytes:bytes.length,pages:pages.length});
  await task.destroy();
 }
 async function run(width,sub){
@@ -67,7 +69,7 @@ async function run(width,sub){
  await fit();
  if(!sub){for(const template of ['sub','lesson']){await p.goto('/');await click(`a[href*="template=${template}"]`);await $('#P1').waitFor();assert.equal(await $('#grade').inputValue(),template==='sub'?'4':'5');}
  for(const route of ['terms','privacy','cookies','contact']){await p.goto('/'+route+'/');await fit()}
- if(!phone){await $('input[name=email]').fill('qa@example.com');await $('textarea[name=message]').fill('Preview QA: checking the printable fraction practice sheet.');const [response]=await Promise.all([p.waitForResponse(r=>r.url().includes('/api/_site/contact')),click('form button[type=submit]')]);assert(response.ok());await $('[data-shipsite-status]').filter({hasText:/sent|received|saved|stored/i}).waitFor();record('contact',String(response.status()));}}
+ if(!phone&&process.env.SHIPSITE_PACK_ONLY!=='1'){await $('input[name=email]').fill('qa@example.com');await $('textarea[name=message]').fill('Preview QA: checking the printable fraction practice sheet.');const [response]=await Promise.all([p.waitForResponse(r=>r.url().includes('/api/_site/contact')),click('form button[type=submit]')]);assert(response.ok());await $('[data-shipsite-status]').filter({hasText:/sent|received|saved|stored/i}).waitFor();record('contact',String(response.status()));}}
  await p.context().close();
 }
 try{for(const width of [1440,390])for(const sub of [false,true])await run(width,sub)}catch(e){report.controls.push({name:'browser flow',ok:false,detail:e.stack.slice(0,600)})}finally{await browser.close()}

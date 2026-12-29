@@ -10,9 +10,10 @@ function Delivery({pack,disabled,sample}:{pack:Pack; disabled:boolean;sample:boo
  const [working,setWorking]=useState(''),[status,setStatus]=useState(''),[saved,setSaved]=useState(false),[received,setReceived]=useState(false),[reviewed,setReviewed]=useState(false),[weekly,setWeekly]=useState(false);
  async function deliver(teacher:boolean,print:boolean,name:string){
   if(working||disabled)return;
-  setWorking(name);setStatus('');setSaved(false);
-  const tab=print?window.open('about:blank','_blank'):null;
+  setWorking(name);setStatus('');
+  let tab:Window|null=null;
   try{
+   if(print){tab=window.open('about:blank','_blank');if(!tab)throw Error('popup-blocked')}
    const blob=await renderPdf(pack,teacher);
    const url=URL.createObjectURL(blob);
    setTimeout(()=>URL.revokeObjectURL(url),300000);
