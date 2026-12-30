@@ -11,20 +11,26 @@ function Delivery({pack,disabled,sample}:{pack:Pack; disabled:boolean;sample:boo
  async function deliver(teacher:boolean,print:boolean,name:string){
   if(working||disabled)return;
   setWorking(name);setStatus('');setSaved(false);
-  const tab=print?window.open('about:blank','_blank'):null;
+  let tab:Window|null=null;
   try{
+   if(print){
+    tab=window.open('about:blank','_blank');
+    if(!tab){setStatus(t.popup);return}
+    tab.opener=null;
+   }
    const blob=await renderPdf(pack,teacher);
    const url=URL.createObjectURL(blob);
    setTimeout(()=>URL.revokeObjectURL(url),300000);
    if(print){
-    if(!tab)throw Error();
-    tab.opener=null;tab.location.replace(url);setStatus(t.printed);
+    if(!tab||tab.closed)throw Error();
+    tab.location.replace(url);setStatus(t.printed);
    }else{
     const a=document.createElement('a');a.href=url;a.download=`grade-${pack.settings.grade}-${pack.settings.topic}-${teacher?'teacher':'student'}-v${pack.version}.pdf`;
-    if(sample)a.dataset.shipsiteSample="true";document.body.append(a);a.click();a.remove();setStatus(t.ready);setSaved(true);
+    // The browser can still cancel the save. Only the teacher can confirm receipt.
+    a.click();setStatus(t.ready);setSaved(true);
     if(!sample)track('pdf_prepared',{kind:teacher?'teacher':'student'});
    }
-  }catch(error){tab?.close();setStatus(error instanceof Error&&error.message==='pdf-load'?t.loadFailed:t.failed)}finally{setWorking('')}
+  }catch(error){try{tab?.close()}catch{}setStatus(error instanceof Error&&error.message==='pdf-load'?t.loadFailed:t.failed)}finally{setWorking('')}
  }
  return <div className="delivery">
   <div className="actions">{[false,true].map(teacher=>{
@@ -32,7 +38,7 @@ function Delivery({pack,disabled,sample}:{pack:Pack; disabled:boolean;sample:boo
    return <div key={role}>{[false,true].map(print=>{const name=print?`${t.print} ${role}`:`${role} ${t.pdf}`;
     return <button type="button" key={name} disabled={disabled||!!working} className={print?'quiet':'secondary'} onClick={()=>deliver(teacher,print,name)}>{working===name?t.loading:name}</button>})}</div>})}</div>
   <div role="status">{status}</div>
-  {!sample&&saved&&!received&&<button type="button" className="quiet" onClick={()=>{track('download_confirmed');setReceived(true)}}>{t.confirm}</button>}
+  {!sample&&saved&&!received&&<button type="button" className="quiet" onClick={()=>{track('download_confirmed');track('export',{format:'pdf'});setReceived(true)}}>{t.confirm}</button>}
   {!sample&&received&&<div className="actions">
    {!reviewed?<button type="button" className="quiet" onClick={()=>{track('printable_confirmed');setReviewed(true)}}>{t.usable}</button>:<a href="/contact/">{t.feedback}</a>}
    {!weekly?<button type="button" className="quiet" onClick={()=>{track('weekly_interest');setWeekly(true)}}>{t.week}</button>:<span>{t.thanks}</span>}

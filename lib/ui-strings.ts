@@ -78,7 +78,7 @@ export const editorText={
  review:'Review the teaching notes and student pages before printing. Leave out identifying details.',
  changed:'Questions changed. Review the related teaching notes again.',
  invalid:'Export paused. Correct the marked fields or restore a checked version.',
- min:'min',print:'Print',pdf:'PDF',loading:'Preparing PDF…',loadFailed:'The PDF library could not load. Check your connection and try again.',failed:'Could not prepare this copy. Check your edits and try again.',
+ min:'min',print:'Print',pdf:'PDF',loading:'Preparing PDF…',loadFailed:'The PDF library could not load. Check your connection and try again.',popup:'Allow pop-ups for this site and try printing again, or download the PDF.',failed:'Could not prepare this copy. Your edits are still here. Try again.',
  ready:'PDF prepared. If your browser blocked the download, try again.',printed:'Use the print controls in the PDF viewer.',
  confirm:'I saved the file',usable:'I checked it. Ready to print',week:'I’d use a weekly pack',thanks:'Thank you.',
  saved:'Saved on this browser only. Clearing site data removes drafts.',
