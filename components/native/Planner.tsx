@@ -89,7 +89,7 @@ export function Planner({emergency=false}:{emergency?:boolean}){
  }
  return <div data-clarity-mask="true" data-capability="math-pack" data-operation="generate" data-state={state} data-error={error} data-tool="math-pack"><ToolFrame id="tool" label={t.title} state={state} error={error} input={<form className="ss-stack" noValidate onSubmit={run}>
   <div className="settings ss-stack">
-   <div className="ss-cluster" role="radiogroup" data-tool-input="mode" aria-label={fields[5].label}>{fields[5].options.map(o=><label className="mode" key={o.value}><input type="radio" name="mode" value={o.value} checked={s.mode===o.value} disabled={busy} onChange={()=>select({mode:o.value})}/>{o.label}</label>)}</div>
+   {control(fields[5])}
    <Fields columns={3}>{fields.slice(0,3).map(control)}</Fields>
    <div className="ss-repel"><button type="button" className="quiet" aria-controls="lesson-options" aria-expanded={open} onClick={()=>expand(!open)}>{open?t.less:t.more}</button><button type="button" className="quiet" data-jtbd-action="sample" data-shipsite-sample="" disabled={busy} onClick={()=>{expand(true);save(draft);set(prepared(s.mode==='sub'));fail(undefined);status('result');reveal()}}>{t.try}</button></div>
    <div id="lesson-options" hidden={!open}><Fields columns={2}>{fields.slice(3,5).map(control)}</Fields></div>
