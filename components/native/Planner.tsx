@@ -89,13 +89,13 @@ export function Planner({emergency=false}:{emergency?:boolean}){
  }
  return <div data-clarity-mask="true" data-capability="math-pack" data-operation="generate" data-state={state} data-error={error} data-tool="math-pack"><ToolFrame id="tool" label={t.title} state={state} error={error} input={<form className="ss-stack" noValidate onSubmit={run}>
   <div className="settings ss-stack">
-   <div className="ss-cluster" role="radiogroup" data-tool-input="mode" aria-label={fields[5].label}>{fields[5].options.map(o=><label className="mode" key={o.value}><input type="radio" name="mode" value={o.value} checked={s.mode===o.value} disabled={busy} onChange={()=>select({mode:o.value})}/>{o.label}</label>)}</div>
+   {control(fields[5])}
    <Fields columns={3}>{fields.slice(0,3).map(control)}</Fields>
    <div className="ss-repel"><button type="button" className="quiet" aria-controls="lesson-options" aria-expanded={open} onClick={()=>expand(!open)}>{open?t.less:t.more}</button><button type="button" className="quiet" data-jtbd-action="sample" data-shipsite-sample="" disabled={busy} onClick={()=>{expand(true);save(draft);set(prepared(s.mode==='sub'));fail(undefined);status('result');reveal()}}>{t.try}</button></div>
    <div id="lesson-options" hidden={!open}><Fields columns={2}>{fields.slice(3,5).map(control)}</Fields></div>
    {saved&&<button type="button" className="quiet" disabled={busy} onClick={()=>{expand(true);set(saved);save(undefined);status('idle');fail(undefined)}}>{t.return}</button>}
   </div>
-  <small role="status">{t.privacy}</small>
+  <small role="status">{emergency?t.privacy:t.homePrivacy}</small>
   <PrimaryAction className="start" data-tool-run="" aria-disabled={!valid||busy} type="submit" disabled={busy}>{busy?t.working:!valid?t.missing:t.generate}</PrimaryAction>
   {busy?<div className="work"><progress aria-label={t.working}/><button type="button" className="quiet" onClick={()=>stop('cancel')}>{t.stop}</button></div>:<small>{t.hint}</small>}
   {error&&error!=='minutes'&&<p role="alert">{t.errors[error]}</p>}

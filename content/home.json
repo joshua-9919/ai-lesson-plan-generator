@@ -1,8 +1,8 @@
 {
   "title": "Free AI Lesson Plan Generator for Teachers",
-  "description": "Preview a free AI Lesson Plan Generator for Grades 3–5 math. Edit and print a sample teaching pack while live generation is unavailable.",
+  "description": "Preview a free AI Lesson Plan Generator for Grades 3–5 math. Edit and print a sample teaching pack.",
   "h1": "Free AI Lesson Plan Generator for Teachers",
-  "heroText": "AI Lesson Plan Generator helps you prep Grades 3–5 math. Live generation is unavailable. Try the free, editable sample to see what you could take to class.",
+  "heroText": "Edit and print a sample math pack for Grades 3–5. It’s a prepared example, not a live AI result.",
   "ctas": [
     {
       "label": "Generate Free Teaching Pack",
@@ -67,7 +67,7 @@
         },
         {
           "title": "Revise a section",
-          "body": "Edit the draft without starting over. AI rewrites and difficulty changes are also unavailable now. If a request fails, keep working from your saved draft and retry when the service is available."
+          "body": "Edit the draft without starting over. If a request fails, keep working from your saved draft and retry when the service is available."
         },
         {
           "title": "Check a changed problem",
