@@ -18,7 +18,7 @@ export default function EmergencySubPlansPage(){
  return <>
   <SiteHeader config={siteConfig} currentPath="/emergency-sub-plans/"/>
   <main id="main">
-   <HeroTool title={c.h1}><Planner emergency/></HeroTool>
+   <HeroTool title={c.h1}><p>Choose “Try an Example” to edit a 45-minute Grade 4 multiplication review lesson.</p><Planner emergency/></HeroTool>
    {c.sections.map(handoff)}
   </main>
   <SiteFooter/>
