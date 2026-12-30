@@ -81,7 +81,7 @@ button.quiet:hover{background:var(--surface-alt)}button.quiet:disabled{color:#52
 .ss-tool select{background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='16'%3E%3Cpath d='M3 4L10 11L17 4' stroke='%23082E40' fill='none' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .6em center;padding-right:2.2em}
 .ss-tool select:hover{background-color:var(--surface-alt)}
 .ss-tool small{display:block;font-size:15px;line-height:1.45;text-align:center;margin:auto}
-.ss-primary.start{width:100%}
+
 .workbook,.contact-help,.paper-note,#message{background:white;border-radius:24px;padding:clamp(1rem,3vw,2rem);display:grid;gap:1.25rem;min-width:0}
 #pack-result{margin-top:1.25rem;scroll-margin-top:1rem}
 .spread{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:1rem;min-width:0}

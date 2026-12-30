@@ -10,7 +10,7 @@ function Sample(){
  const pack=assemble(example,[],true), questions=pack.questions.slice(0,3);
  return <div data-shipsite-sample="true"><strong>{t.input}</strong><div className="specimen">
  <div><h3>{t.lesson}</h3>{pack.times.map((time,i)=><p key={i}>{time} {t.min}: {t.steps[i]}</p>)}</div>
- <div><h3>{t.questions}</h3>{questions.map(q=><p key={q.id}>{q.id}. {q.expression} = ____</p>)}</div>
+ <div><h3>{t.questions}</h3>{questions.map(q=><p key={q.id}><strong>{q.id}.</strong> {q.expression} = <span aria-label="blank" role="img">□</span></p>)}</div>
  <div><h3>{t.key}</h3>{questions.map(q=><p key={q.id}>{q.id}. {solve(example.topic,q.expression).answer}</p>)}</div></div>
  <h3>{t.templates}</h3><div className="reading-links"><a href="/?template=lesson#tool">{t.fraction}</a><a href="/?template=sub#tool">{t.multiply}</a></div></div>
 }

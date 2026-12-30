@@ -25,8 +25,9 @@ _(none yet)_
 - 2026-12-27 · 接续方案补充：模板直入同编辑器，切换不丢工作；精选模板、说明、质量隐私、常见问题、再生成。桌面编辑预览，手机快速代课。分时教案、提示易错点、练习逐题答案、离堂测、作业同目标；代课加一页说明、无设备独立任务、提前完成活动、反馈栏。师生分开美式信纸文件，题号一致题干完整，学生版无答案提示；改题独立重算，无法验证禁止导出错误答案，提醒教师审核，不收学生身份、不记输入原文。 (from dijiang:turn_b20010057bdd4b16adda)
 
 ## Open issues
-- 2026-12-27 · QA keeps finding: real-use-run:math-pack: ambiguous sample input [data-tool-input="mode"], in Chromium — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_eebd648f-a5b-infra-qa)
+- 2026-12-29 · QA keeps finding: real-use-run:math-pack: ambiguous sample input [data-tool-input="mode"], in Chromium — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_a43fdd97-46e-infra-qa)
 
 ## Lessons
+- 2026-12-30 · Keep level and materials mounted in the collapsed options group and open on basic edits or example selection. — why: Conditional mounting caused tool_input_missing:level on both shared Planner routes. (from run_bdfba306-4f6)
 - 2026-12-27 · 模式用始终可选的单选组，进度条同步数值和阶段播报，结果状态直接触发分数条入场。 — why: 首页绘稿中深浅切换按钮易误认不可用，进度缺当前值，入场未绑定结果状态。 (from run_b7fc9050-05f-design)
 - 2026-12-27 · 首页折叠组只在展开时挂载水平、材料和分组字段，生成键另占正常流。 — why: 首页绘稿中折叠裸文字在桌面及手机被生成键、进度或错误行覆盖。 (from run_d293b1df-6a1-design)

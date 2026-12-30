@@ -38,7 +38,7 @@ async function events(req,db){
 }
 export async function siteApi(request,env){
  const path=new URL(request.url).pathname;
- if(path==="/api/pay/plan")return plan(request);
+ if(path==="/api/pay/plan")return plan(request,env);
  if(path==="/api/math-pack/generate")try{return await generation(request,env)}catch{return unavailable()}
  if(!['/api/_site/contact','/api/_site/events'].includes(path))return null;
  if(request.method!=='POST')return reply(405,'method_not_allowed',{Allow:'POST'});
