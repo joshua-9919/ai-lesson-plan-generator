@@ -14,8 +14,8 @@ function Sample(){
  <div><h3>{t.key}</h3>{questions.map(q=><p key={q.id}>{q.id}. {solve(example.topic,q.expression).answer}</p>)}</div></div>
  <h3>{t.templates}</h3><div className="reading-links"><a href="/?template=lesson#tool">{t.fraction}</a><a href="/?template=sub#tool">{t.multiply}</a></div></div>
 }
-export default function HomePage(){const again=<a className="ss-primary" href="#tool">{content.ctas[0].label}</a>; return <><SiteHeader config={siteConfig} currentPath="/"/><main id="main"><HeroTool title={content.h1}><Planner/></HeroTool>
+export default function HomePage(){const again=<a className="ss-primary" href="#tool">{content.ctas[0].label}</a>; return <><SiteHeader config={siteConfig} currentPath="/"/><main id="main"><HeroTool title={content.h1}><p><Text body={content.heroText}/></p><Planner/></HeroTool>
 {content.sections.map(s=>{
  if(s.id==='back-to-tool')return <div key={s.id}><Section title={t.faq}><Faq items={content.faq}/></Section><Closing id={s.id} title={s.title} line={s.body} action={again}/></div>;
- return <Section key={s.id} id={s.id==='tool'?'overview':s.id} title={s.title} band={s.id==='sample'}>{s.id==='tool'&&<p><Text body={content.heroText}/></p>}<p><Text body={s.body}/></p>{s.id==='sample'&&<Sample/>}{s.steps&&<Points items={s.steps.map(x=>({title:x.title,text:x.body}))}/>}</Section>
+ return <Section key={s.id} id={s.id==='tool'?'overview':s.id} title={s.title} band={s.id==='sample'}><p><Text body={s.body}/></p>{s.id==='sample'&&<Sample/>}{s.steps&&<Points items={s.steps.map(x=>({title:x.title,text:x.body}))}/>}</Section>
 })}</main><SiteFooter/></>}
