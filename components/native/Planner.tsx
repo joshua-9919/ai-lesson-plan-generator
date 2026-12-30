@@ -19,7 +19,7 @@ export function Planner({emergency=false}:{emergency?:boolean}){
  const {settings:s,pack}=draft;
  const restored=useRef<Draft|undefined>(undefined);
  const controller=useRef<AbortController|null>(null);
- const [state,status]=useState<'idle'|'working'|'success'|'error'>('idle');
+ const [state,status]=useState<'idle'|'working'|'success'|'result'|'error'>('idle');
  const [error,fail]=useState<keyof typeof t.errors>(),[open,expand]=useState(false);
  const busy=state==='working';
  const valid=/^\d+$/.test(s.duration)&&Number(s.duration)>=15&&Number(s.duration)<=120;
@@ -82,7 +82,7 @@ export function Planner({emergency=false}:{emergency?:boolean}){
   <div className="settings ss-stack">
    <div className="ss-cluster" role="radiogroup" data-tool-input="mode" aria-label={fields[5].label}>{fields[5].options.map(o=><label className="mode" key={o.value}><input type="radio" name="mode" value={o.value} checked={s.mode===o.value} disabled={busy} onChange={()=>select({...s,mode:o.value})}/>{o.label}</label>)}</div>
    <Fields columns={3}>{fields.slice(0,3).map(control)}</Fields>
-   <div className="ss-repel"><button className="quiet" aria-controls="lesson-options" aria-expanded={open} onClick={()=>expand(!open)}>{open?t.less:t.more}</button><button className="quiet" data-shipsite-sample="" disabled={busy} onClick={()=>{expand(true);save(draft);set(prepared(s.mode==='sub'));fail(undefined);status('idle');reveal()}}>{t.try}</button></div>
+   <div className="ss-repel"><button className="quiet" aria-controls="lesson-options" aria-expanded={open} onClick={()=>expand(!open)}>{open?t.less:t.more}</button><button className="quiet" data-jtbd-action="sample" data-shipsite-sample="" disabled={busy} onClick={()=>{expand(true);save(draft);set(prepared(s.mode==='sub'));fail(undefined);status('result');reveal()}}>{t.try}</button></div>
    <div id="lesson-options" hidden={!open}><Fields columns={2}>{fields.slice(3,5).map(control)}</Fields></div>
    {saved&&<button className="quiet" disabled={busy} onClick={()=>{expand(true);set(saved);save(undefined);status('idle');fail(undefined)}}>{t.return}</button>}
   </div>
