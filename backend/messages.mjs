@@ -25,10 +25,14 @@ async function contact(req,db){
 }
 async function events(req,db){
  const data=await parse(req);
- if(!data||typeof data.name!=='string'||!/^[a-z][a-z0-9_]{1,39}$/.test(data.name)||['trial_task','checkout_started','checkout_completed','purchase','refund'].includes(data.name))return invalid();
+ if(!data||typeof data.name!=='string'||!/^[a-z][a-z0-9_]{1,39}$/.test(data.name)||['paid_task','checkout_error','checkout_expired','payment_failed','trial_task','checkout_started','checkout_completed','purchase','refund'].includes(data.name))return invalid();
  const path=typeof data.path==='string'?data.path.split(/[?#]/)[0]:'/';
  const props={};
- for(const key of ['site_version_id','probe','retry','reason','tool','operation','capability','where','mode','format','variant','moment','source','utm_source','utm_medium','utm_campaign','utm_content','duration_ms','kind','step','error','page_role','experiment','offer','tier','placement','funnel','result','device','referrer_host']){
+ if(data.name==='page_view' && data.props?.entrance===true) props.entrance=true;
+ if(data.name==='draft_reuse' && ['unknown','within_7d','older'].includes(data.props?.age)) props.age=data.props.age;
+ const version=data.props?.site_version_id;
+ if(typeof version==='string' && /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(version)) props.site_version_id=version;
+ for(const key of ['probe','retry','reason','tool','operation','capability','where','mode','format','variant','moment','source','utm_source','utm_medium','utm_campaign','utm_content','duration_ms','kind','step','error','page_role','experiment','offer','tier','placement','funnel','result','device','referrer_host']){
   const value=data.props?.[key];
   if(typeof value==='number'||typeof value==='boolean'||(typeof value==='string'&&/^[\w:.+ /-]{1,100}$/.test(value))) props[key]=value;
  }
