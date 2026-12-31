@@ -17,6 +17,7 @@ export function Planner({emergency=false}:{emergency?:boolean}){
  const key='math-work-v2-'+(emergency?'sub':'daily');
  const [draft,set]=useState<Draft>(()=>initial(emergency)),[saved,save]=useState<Draft>(),[loaded,ready]=useState(false),[storage,storageOk]=useState(true);
  const {settings:s,pack}=draft;
+ const [session,newSession]=useState(0);
  const restored=useRef<Draft|undefined>(undefined);
  const controller=useRef<AbortController|null>(null);
  const [state,status]=useState<'idle'|'working'|'success'|'result'|'error'>('idle');
@@ -30,7 +31,7 @@ export function Planner({emergency=false}:{emergency?:boolean}){
   restored.current=d.pack&&!d.pack.sample?d:undefined;
   const template=new URLSearchParams(location.search).get('template');
   if(template==='sub'||template==='lesson'){
-   expand(true);save(d);d=prepared(template==='sub');history.replaceState(null,'',location.pathname+'#tool');reveal();
+   expand(true);if(!d.sample||d.editedAt)save(d);d=prepared(template==='sub');history.replaceState(null,'',location.pathname+'#tool');reveal();
   }
   set(d);ready(true);
   return ()=>controller.current?.abort();
@@ -79,7 +80,7 @@ export function Planner({emergency=false}:{emergency?:boolean}){
     level:level==='on'?'standard':level,materials},notes,false);
    if(!verify(next).valid)return stop('invalid');
    controller.current=null;
-   save({...draft,settings:submitted});set({settings:submitted,pack:next,last:next,sample:false,editedAt:Date.now()});status('success');reveal();
+   newSession(n=>n+1);save({...draft,settings:submitted});set({settings:submitted,pack:next,last:next,sample:false,editedAt:Date.now()});status('success');reveal();
   }catch{if(controller.current===token)stop('load')}finally{clearTimeout(timeout)}
  }
  function control(f:typeof fields[number]){
@@ -91,9 +92,9 @@ export function Planner({emergency=false}:{emergency?:boolean}){
   <div className="settings ss-stack">
    {control(fields[5])}
    <Fields columns={3}>{fields.slice(0,3).map(control)}</Fields>
-   <div className="ss-repel"><button type="button" className="quiet" aria-controls="lesson-options" aria-expanded={open} onClick={()=>expand(!open)}>{open?t.less:t.more}</button><button type="button" className="quiet" data-jtbd-action="sample" data-shipsite-sample="" disabled={busy} onClick={()=>{expand(true);save(draft);set(prepared(s.mode==='sub'));fail(undefined);status('result');reveal()}}>{t.try}</button></div>
+   <div className="ss-repel"><button type="button" className="quiet" aria-controls="lesson-options" aria-expanded={open} onClick={()=>expand(!open)}>{open?t.less:t.more}</button><button type="button" className="secondary" data-jtbd-action="sample" data-shipsite-sample="" disabled={busy} onClick={()=>{expand(true);newSession(n=>n+1);if(!draft.sample||draft.editedAt||!saved)save(draft);set(prepared(s.mode==='sub'));fail(undefined);status('result');reveal()}}>{t.try}</button></div>
    <div id="lesson-options" hidden={!open}><Fields columns={2}>{fields.slice(3,5).map(control)}</Fields></div>
-   {saved&&<button type="button" className="quiet" disabled={busy} onClick={()=>{expand(true);set(saved);save(undefined);status('idle');fail(undefined)}}>{t.return}</button>}
+   {saved&&<button type="button" className="quiet" disabled={busy} onClick={()=>{expand(true);newSession(n=>n+1);set(saved);save(draft);status('idle');fail(undefined)}}>{t.return}</button>}
   </div>
   <small role="status">{emergency?t.privacy:t.homePrivacy}</small>
   <PrimaryAction className="start" data-tool-run="" aria-disabled={!valid||busy} type="submit" disabled={busy}>{busy?t.working:!valid?t.missing:t.generate}</PrimaryAction>
@@ -101,6 +102,6 @@ export function Planner({emergency=false}:{emergency?:boolean}){
   {error&&error!=='minutes'&&<p role="alert">{t.errors[error]}</p>}
   {!storage&&<p role="alert">{t.errors.storage}</p>}
  </form>} />
- {pack&&<div id="pack-result" data-state="result" data-shipsite-sample={pack.sample?'':undefined}><Editor pack={pack} change={change} busy={busy} sample={pack.sample} undo={draft.previous} restore={draft.last}/></div>}
+ {pack&&<div id="pack-result" data-state="result" data-shipsite-sample={pack.sample?'':undefined}><Editor key={session} pack={pack} change={change} busy={busy} sample={pack.sample} undo={draft.previous} restore={draft.last}/></div>}
  </div>
 }
